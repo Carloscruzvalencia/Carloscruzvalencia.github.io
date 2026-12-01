@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Cruz Valencia — Windows Open-Source Tools Hub</title>
+  <meta name="description" content="Catálogo oficial de herramientas nativas y open-source para Windows 10/11: Nesasio (Windows Analyzer) y KestrelWOL. 100 % locales, cero telemetría, cero IA, licencia MIT." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1115'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23262B36' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%232563EB'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%231F242D' stroke='%23262B36' stroke-width='1'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%231F242D' stroke='%23262B36' stroke-width='1'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%2310B981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0F1115;
+      --surface: #161920;
+      --elevated: #1F242D;
+      --border: #262B36;
+      --border-hover: #3A4152;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --dim: #6B7280;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(22, 25, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      padding: 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand-mark span { display: block; background: var(--elevated); }
+    .brand-mark span:nth-child(1) { background: var(--accent); }
+    .brand-mark span:nth-child(4) { background: var(--ok); }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-links a { transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+    }
+    .pill strong { color: var(--text); font-weight: 600; }
+    .pill.ok strong { color: var(--ok); }
+
+    /* Sections */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+    .sec-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    /* App Catalog Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.15s;
+    }
+    .app-card:hover { border-color: var(--border-hover); }
+
+    .app-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .app-logo-wrap {
+      width: 56px;
+      height: 56px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+    .app-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .app-head-meta { min-width: 0; flex: 1; }
+    .app-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      color: #60A5FA;
+      background: #142033;
+      letter-spacing: 0.04em;
+    }
+    .badge.ok { color: var(--ok); background: #112A22; }
+    .badge.warn { color: var(--warn); background: #2A2112; }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .app-subtitle {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .app-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .app-specs {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    .app-specs span strong { color: var(--text); font-weight: 600; }
+
+    .app-actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { background: #272D38; border-color: var(--border-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    /* Principles & Privacy Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #60A5FA;
+      background: #142033;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .card-tag.ok { color: var(--ok); background: #112A22; }
+    .card-tag.warn { color: var(--warn); background: #2A2112; }
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Privacy Notice Bar */
+    .notice-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .notice-box strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .brand-sub { display: none; }
+      .nav-links { gap: 14px; font-size: 12.5px; }
+      .hero { padding: 48px 0 40px; }
+      .apps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Carlos Cruz Valencia</span>
+        <span class="brand-sub">WINDOWS TOOLS HUB</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#filosofia">Filosofía</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">Catálogo oficial · Ingeniería de sistemas Windows</div>
+        <h1>Utilidades nativas y open-source para Windows</h1>
+        <p class="hero-desc">
+          Herramientas técnicas diseñadas para auditoría en tiempo real, gobierno del sistema y control de flotas en red local.
+          Ejecución estrictamente local, sin servicios en la nube, sin telemetría y con código fuente auditable bajo licencia MIT.
+        </p>
+        <div class="pills">
+          <span class="pill"><strong>Windows 10 / 11</strong></span>
+          <span class="pill ok"><strong>100 % Local</strong></span>
+          <span class="pill ok"><strong>0 % Telemetría / 0 % IA</strong></span>
+          <span class="pill"><strong>MIT Open Source</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="aplicaciones">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Catálogo de aplicaciones</h2>
+            <p>Proyectos activos con documentación técnica, repositorio público y ejecución sin dependencias externas.</p>
+          </div>
+          <div class="sec-count" id="apps-count"></div>
+        </div>
+
+        <div class="apps-grid" id="apps-grid"></div>
+
+        <noscript>
+          <div class="notice-box">
+            <strong>JavaScript desactivado:</strong> puedes acceder directamente a los proyectos en
+            <a href="https://carloscruzvalencia.github.io/Nesasio-WindowsAnalyzer/">Nesasio — Windows Analyzer</a> y
+            <a href="https://carloscruzvalencia.github.io/KestrelWOL/">KestrelWOL</a>, o consultar todos los repositorios en
+            <a href="https://github.com/Carloscruzvalencia">github.com/Carloscruzvalencia</a>.
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="filosofia">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Principios de ingeniería</h2>
+            <p>Estándares comunes aplicados a todas las utilidades de este catálogo.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="card-tag">AUDITORÍA</span>
+            <h3>Código 100 % auditable</h3>
+            <p>Todo el código fuente es público y verificable línea por línea. Sin binarios ofuscados, sin lógica oculta y con trazabilidad clara de cada operación del sistema.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">ARQUITECTURA</span>
+            <h3>Cero dependencias opacas</h3>
+            <p>Diseñadas para funcionar en equipos independientes y redes aisladas (air-gapped), sin requerir cuentas, licencias en línea ni servidores intermedios.</p>
+          </article>
+
+          <article class="card" id="privacidad">
+            <span class="card-tag ok">PRIVACIDAD</span>
+            <h3>0 % telemetría y 0 % IA</h3>
+            <p>Ninguna aplicación ni esta página recolectan métricas de uso, analíticas, rastreadores ni datos del usuario. Prohibición absoluta de extracción de datos para entrenar modelos de IA.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag warn">LICENCIA MIT</span>
+            <h3>Software libre y control total</h3>
+            <p>Distribuido bajo licencia MIT para uso personal o profesional. El administrador mantiene en todo momento control directo y reversible sobre su sistema.</p>
+          </article>
+        </div>
+
+        <div class="notice-box">
+          <strong>Relevo de responsabilidad (MIT):</strong> todas las herramientas de este catálogo se proporcionan «tal cual» (<em>AS IS</em>), sin garantías expresas ni implícitas. Al operar sobre servicios, políticas, firewall, energía o redes locales, el usuario es responsable de revisar y validar cada acción en su entorno.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Carlos Cruz Valencia · Windows Open-Source Hub · Licencia MIT</div>
+      <div class="foot-links">
+        <a href="mailto:a2carcruzinfo@gmail.com">a2carcruzinfo@gmail.com</a>
+        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">github.com/Carloscruzvalencia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Catálogo de aplicaciones.
+     * Para añadir una nueva app, copia un objeto en este array y guarda su logo en assets/.
+     */
+    const APPS = [
+      {
+        id: "nesasio",
+        name: "Nesasio",
+        subtitle: "Windows Analyzer",
+        category: "AUDITORÍA Y SISTEMA",
+        status: "v1.0.0",
+        statusVariant: "ok",
+        logo: "assets/nesasio-logo.png",
+        description:
+          "Suite nativa de auditoría en tiempo real para Windows 10/11 (181 servicios, tareas y políticas), doble Modo Guardián, ProBalance, Game Booster (Steam), App Sleep, Firewall 1 clic, SMART, Drivers y limpieza profunda.",
+        specs: [
+          { label: "SO", value: "Windows 10 / 11" },
+          { label: "Ejecución", value: "100 % Local" },
+          { label: "Licencia", value: "MIT" }
+        ],
+        webUrl: "https://carloscruzvalencia.github.io/Nesasio-WindowsAnalyzer/",
+        repoUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer",
+        releaseUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer/releases/latest"
+      },
+      {
+        id: "kestrelwol",
+        name: "KestrelWOL",
+        subtitle: "Industrial Remote Power & Fleet Management",
+        category: "RED Y FLOTAS WOL",
+        status: "OFFLINE-FIRST",
+        statusVariant: "ok",
+        logo: "assets/kestrelwol-logo.png",
+        description:
+          "Plataforma industrial offline-first para encendido remoto Wake-on-LAN con protección eléctrica escalonada (anti-inrush), auditoría forense SHA-256, RDP/SSH en 1 clic, apagado remoto y CLI headless.",
+        specs: [
+          { label: "SO", value: "Windows 10 / 11" },
+          { label: "Modo", value: "Air-Gapped / CLI" },
+          { label: "Licencia", value: "MIT" }
+        ],
+        webUrl: "https://carloscruzvalencia.github.io/KestrelWOL/",
+        repoUrl: "https://github.com/Carloscruzvalencia/KestrelWOL",
+        releaseUrl: ""
+      }
+    ];
+
+    (function renderCatalog() {
+      const grid = document.getElementById("apps-grid");
+      const count = document.getElementById("apps-count");
+      if (!grid) return;
+
+      if (count) {
+        count.textContent = APPS.length + (APPS.length === 1 ? " aplicación activa" : " aplicaciones activas");
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      APPS.forEach((app) => {
+        const card = document.createElement("article");
+        card.className = "app-card";
+        card.id = "app-" + app.id;
+
+        const specsHtml = app.specs
+          .map((s) => `<span><strong>${s.label}:</strong> ${s.value}</span>`)
+          .join("");
+
+        const downloadBtn = app.releaseUrl
+          ? `<a class="btn" href="${app.releaseUrl}" target="_blank" rel="noopener">Descargar</a>`
+          : "";
+
+        card.innerHTML = `
+          <div class="app-top">
+            <div class="app-logo-wrap">
+              <img src="${app.logo}" alt="Logo de ${app.name}" loading="lazy" />
+            </div>
+            <div class="app-head-meta">
+              <div class="app-badges">
+                <span class="badge">${app.category}</span>
+                <span class="badge ${app.statusVariant || ""}">${app.status}</span>
+              </div>
+              <h3 class="app-title">${app.name}</h3>
+              <div class="app-subtitle">${app.subtitle}</div>
+            </div>
+          </div>
+          <p class="app-desc">${app.description}</p>
+          <div class="app-specs">${specsHtml}</div>
+          <div class="app-actions">
+            <a class="btn btn-primary" href="${app.webUrl}" target="_blank" rel="noopener">Abrir página</a>
+            ${downloadBtn}
+            <a class="btn" href="${app.repoUrl}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+    })();
+  </script>
+
+</body>
+</html>
