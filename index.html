@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carlos Cruz Valencia — Quiet Local-First Software</title>
-  <meta name="description" content="Independent catalog of local-first, open-source software by Carlos Cruz Valencia: Nesasio, KestrelWOL, and upcoming audio, image, and security tools. Zero telemetry, MIT licensed." />
+  <meta name="description" content="Independent software catalog & developer portfolio by Carlos Cruz Valencia: Nesasio and KestrelWOL. 100% local-first, zero telemetry, MIT licensed." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081315'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23D4AE7A' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23EFE6D5'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -90,7 +90,7 @@
     }
 
     /* ============================================================
-       FLOATING TOP NAVIGATION (Always accessible, syncs with scroll)
+       FLOATING TOP NAVIGATION + DISCRETE ES / EN SWITCHER
        ============================================================ */
     .navbar-wrap {
       position: fixed;
@@ -103,7 +103,7 @@
     }
 
     .navbar-wrap.is-scrolled {
-      background-color: rgba(7, 18, 20, 0.80);
+      background-color: rgba(7, 18, 20, 0.82);
       backdrop-filter: blur(12px);
       border-bottom-color: rgba(154, 190, 186, 0.14);
     }
@@ -124,7 +124,7 @@
       font-size: 14px;
       letter-spacing: 0.08em;
       color: var(--ink-cream);
-      opacity: 0.88;
+      opacity: 0.9;
       transition: opacity 0.25s ease, color 0.25s ease;
     }
 
@@ -133,14 +133,20 @@
       color: var(--lantern);
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-sub);
     }
@@ -154,6 +160,37 @@
     .nav-links a:hover { color: var(--ink-warm); border-bottom-color: var(--lantern-dim); }
     .nav-links a.is-active { color: var(--ink-warm); border-bottom-color: var(--lantern); }
     .nav-dot { color: rgba(212, 174, 122, 0.42); user-select: none; }
+
+    /* Discrete ES / EN Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px;
+      background-color: rgba(11, 27, 30, 0.62);
+      border: 1px solid rgba(154, 190, 186, 0.22);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .lang-btn:hover { color: var(--ink-warm); }
+
+    .lang-btn.is-active {
+      background-color: var(--cream);
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
 
     /* ============================================================
        VERTICAL CHAPTER RAIL (Right Edge, with hover labels)
@@ -201,7 +238,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-cream);
-      background-color: rgba(7, 18, 20, 0.86);
+      background-color: rgba(7, 18, 20, 0.88);
       border: 1px solid rgba(212, 174, 122, 0.32);
       padding: 4px 10px;
       border-radius: 999px;
@@ -254,8 +291,6 @@
     .hero-enter-1 { animation-delay: 0.08s; }
     .hero-enter-2 { animation-delay: 0.22s; }
     .hero-enter-3 { animation-delay: 0.36s; }
-    .hero-enter-4 { animation-delay: 0.50s; }
-    .hero-enter-5 { animation-delay: 0.66s; }
 
     .reveal {
       opacity: 0;
@@ -318,15 +353,6 @@
     }
 
     /* Section Header Pattern */
-    .ornament-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 15px;
-      color: var(--lantern);
-      display: block;
-      margin-bottom: 8px;
-    }
-
     .ornament-row {
       display: flex;
       align-items: center;
@@ -363,18 +389,8 @@
       line-height: 1.1;
     }
 
-    .sec-aside {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      max-width: 390px;
-      text-align: right;
-      line-height: 1.65;
-    }
-
     /* ============================================================
-       CHAPTER I: FULL-BLEED CINEMATIC RAINY RIVER HERO (100vh)
+       CHAPTER I: FULL-BLEED CENTERED RAINY RIVER HERO (100vh)
        ============================================================ */
     .hero-section {
       position: relative;
@@ -416,7 +432,7 @@
       z-index: 1;
       background:
         radial-gradient(ellipse 36% 42% at 79% 60%, rgba(212, 174, 122, 0.16) 0%, transparent 68%),
-        linear-gradient(102deg, rgba(7, 17, 19, 0.90) 0%, rgba(10, 24, 27, 0.72) 44%, rgba(8, 20, 23, 0.34) 78%, rgba(7, 17, 19, 0.56) 100%),
+        radial-gradient(ellipse 68% 62% at 50% 48%, rgba(7, 17, 19, 0.72) 0%, rgba(7, 17, 19, 0.44) 68%, rgba(7, 17, 19, 0.72) 100%),
         linear-gradient(to top, rgba(7, 18, 20, 0.94) 0%, transparent 32%);
       pointer-events: none;
     }
@@ -443,39 +459,21 @@
       z-index: 8;
       flex: 1;
       width: 100%;
-      max-width: 1360px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 56px 56px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: end;
-      gap: 40px;
+      padding: 20px 40px 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
 
     .hero-story {
-      align-self: center;
-      max-width: 690px;
-      padding-bottom: 24px;
-    }
-
-    .chapter-label {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 16px;
-      color: var(--lantern);
-      letter-spacing: 0.04em;
-      margin-bottom: 22px;
+      max-width: 780px;
+      margin: 0 auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
-    }
-
-    .chapter-label::before {
-      content: "";
-      width: 36px;
-      height: 1px;
-      background-color: var(--lantern);
-      opacity: 0.7;
     }
 
     .hero-title {
@@ -485,7 +483,7 @@
       letter-spacing: 0.02em;
       line-height: 1.07;
       color: var(--ink-warm);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       text-shadow: 0 12px 36px rgba(4, 10, 12, 0.55);
     }
 
@@ -496,65 +494,20 @@
     }
 
     .hero-desc {
-      max-width: 540px;
-      font-size: 16px;
-      line-height: 1.85;
+      max-width: 560px;
+      font-size: 16.5px;
+      line-height: 1.8;
       color: var(--ink-sub);
       font-weight: 300;
-      margin-bottom: 36px;
+      margin: 0 auto 36px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 14px;
-    }
-
-    /* Field Note Card (Bottom Right) */
-    .harbor-note {
-      justify-self: end;
-      max-width: 350px;
-      padding: 22px 24px;
-      border-radius: 14px;
-      background: linear-gradient(155deg, rgba(14, 32, 35, 0.74) 0%, rgba(8, 20, 22, 0.86) 100%);
-      border: 1px solid rgba(212, 174, 122, 0.28);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 24px 48px rgba(4, 10, 12, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .harbor-note-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--lantern);
-    }
-
-    .harbor-note-quote {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--ink-cream);
-    }
-
-    .harbor-note-meta {
-      padding-top: 10px;
-      border-top: 1px solid rgba(154, 190, 186, 0.16);
-      font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
     }
 
     .scroll-cue {
@@ -600,7 +553,7 @@
     }
 
     /* ============================================================
-       CHAPTER II: SELECTED APPS EXHIBITION (100vh)
+       CHAPTER II: SELECTED APPS — CENTERED 2-CARD SHOWCASE (100vh)
        ============================================================ */
     .catalog-section {
       position: relative;
@@ -609,7 +562,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 84px 56px 56px;
+      padding: 88px 56px 56px;
       background:
         radial-gradient(ellipse 70% 42% at 50% 48%, rgba(36, 88, 92, 0.34) 0%, transparent 72%),
         radial-gradient(ellipse 36% 32% at 50% 52%, rgba(212, 174, 122, 0.09) 0%, transparent 68%),
@@ -640,38 +593,43 @@
       position: relative;
       z-index: 8;
       width: 100%;
-      max-width: 1248px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .catalog-head {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 34px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
     }
 
+    /* Larger, Centered 2-Card Showcase (adapts automatically if more apps are added) */
     .apps-grid {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 500px));
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .apps-grid.is-multi {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
     }
 
     .app-card {
       position: relative;
-      border-radius: 16px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 28px 30px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 18px;
       background-color: #102427;
       background-image: linear-gradient(165deg, rgba(24, 52, 56, 0.90) 0%, rgba(11, 25, 28, 0.96) 100%);
       border: 1px solid var(--line-dark);
       backdrop-filter: blur(10px);
       color: var(--ink-cream);
-      box-shadow: 0 20px 44px rgba(3, 9, 10, 0.42);
+      box-shadow: 0 22px 48px rgba(3, 9, 10, 0.44);
       transition:
         transform 0.45s var(--ease),
         border-color 0.4s ease,
@@ -706,7 +664,7 @@
 
     .app-card.is-featured .app-preview {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(18, 31, 32, 0.10);
+      box-shadow: 0 14px 28px rgba(18, 31, 32, 0.11);
     }
 
     .app-card-top {
@@ -718,7 +676,7 @@
 
     .app-num {
       font-family: var(--serif);
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.14em;
       color: var(--lantern);
       transition: color 0.35s ease;
@@ -728,11 +686,11 @@
 
     .app-card-tag {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background-color: rgba(14, 34, 37, 0.72);
       color: var(--ink-sub);
@@ -747,85 +705,144 @@
     }
 
     .app-preview {
-      border-radius: 11px;
+      position: relative;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(18, 31, 32, 0.16);
-      background-color: #F4EDE0;
-      color: var(--ink-dark);
-      height: 154px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.45s var(--ease), box-shadow 0.45s ease;
+      border: 1px solid rgba(154, 190, 186, 0.22);
+      background-color: #0D1116;
+      aspect-ratio: 16 / 9.2;
+      width: 100%;
+      cursor: zoom-in;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s ease, border-color 0.35s ease;
     }
 
     .app-card.is-featured .app-preview {
-      border-color: var(--line-light);
-      background-color: #FAF6ED;
+      border-color: rgba(18, 31, 32, 0.28);
+      box-shadow: 0 14px 28px rgba(18, 31, 32, 0.14);
     }
 
-    .preview-bar {
-      height: 22px;
-      padding: 0 10px;
-      background-color: #E7DDC8;
-      border-bottom: 1px solid #D7C9AE;
+    .app-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .app-preview:hover img {
+      transform: scale(1.03);
+    }
+
+    .preview-zoom-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(7, 18, 20, 0.82);
+      border: 1px solid rgba(212, 174, 122, 0.38);
+      backdrop-filter: blur(6px);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-cream);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      pointer-events: none;
+    }
+
+    .app-preview:hover .preview-zoom-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fullscreen Screenshot Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(5, 12, 14, 0.90);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1180px;
+      width: 100%;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 174, 122, 0.36);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      background-color: #0F1115;
+    }
+
+    .lightbox-bar {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .preview-dots { display: flex; gap: 4px; }
-    .preview-dots span { width: 6px; height: 6px; border-radius: 50%; background-color: #C0B196; }
-
-    .preview-win-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--ink-umber);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-cream);
     }
 
-    .preview-win-label img { width: 13px; height: 13px; object-fit: contain; border-radius: 2px; }
-    .preview-body { flex: 1; padding: 9px; overflow: hidden; }
+    .lightbox-close {
+      background: rgba(239, 230, 213, 0.12);
+      border: 1px solid rgba(212, 174, 122, 0.38);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-cream);
+      transition: background-color 0.2s ease;
+    }
 
-    .mock-editor { display: grid; grid-template-columns: 32% 68%; gap: 8px; height: 100%; }
-    .mock-ed-side { background-color: #E5DAC6; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .mock-ed-side span { height: 5px; border-radius: 3px; background-color: #C1B297; width: 80%; }
-    .mock-ed-side span:first-child { background-color: #15292B; width: 92%; }
-    .mock-ed-main { background-color: #FAF6ED; border: 1px solid #DED1B9; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
-    .mock-ed-heading { font-size: 10px; font-weight: 600; color: var(--ink-dark); display: flex; align-items: center; justify-content: space-between; }
-    .mock-ed-heading em { font-style: normal; font-family: var(--mono); font-size: 8px; color: #1E4446; background: #D9E6E4; padding: 1px 6px; border-radius: 99px; }
-    .mock-ed-line { height: 5px; border-radius: 2px; background-color: #D5C8B0; width: 100%; }
-    .mock-ed-line.w75 { width: 75%; }
-    .mock-ed-line.w55 { width: 55%; }
-    .mock-ed-grid { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .mock-ed-pill { font-family: var(--mono); font-size: 8px; background: #EBE0CB; color: var(--ink-umber); padding: 4px 6px; border-radius: 4px; text-align: center; }
+    .lightbox-close:hover {
+      background: var(--cream);
+      color: var(--ink-dark);
+    }
 
-    .mock-timeline { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 2px; }
-    .mock-tl-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; color: #6B6559; border-bottom: 1px dashed #D6C8AF; padding-bottom: 5px; }
-    .mock-tl-track { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
-    .mock-tl-row { display: flex; align-items: center; gap: 6px; }
-    .mock-tl-node { font-family: var(--mono); font-size: 8.5px; font-weight: 500; padding: 4px 8px; border-radius: 6px; background-color: #EBE0CB; color: var(--ink-dark); border: 1px solid #D5C6AC; white-space: nowrap; }
-    .mock-tl-node.dark { background-color: var(--river-mid); color: var(--cream); border-color: var(--river-mid); }
-    .mock-tl-line { flex: 1; height: 1.5px; background-color: #C2B398; position: relative; }
-    .mock-tl-line::after { content: ""; position: absolute; right: 0; top: -2.5px; width: 6px; height: 6px; border-radius: 50%; background-color: var(--lantern-dim); }
-
-    .mock-dropzone { height: 100%; border: 1px dashed #B9AA8E; border-radius: 8px; background-color: #F9F4EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 8px; }
-    .mock-drop-icon { width: 28px; height: 28px; border-radius: 8px; background-color: #E6DAC4; color: var(--ink-dark); display: flex; align-items: center; justify-content: center; }
-    .mock-drop-text { font-family: var(--mono); font-size: 9.5px; font-weight: 500; color: var(--ink-dark); }
-    .mock-drop-sub { font-size: 8.5px; color: #6B6559; }
-
-    .app-id-row { display: flex; align-items: center; gap: 12px; }
+    .app-id-row { display: flex; align-items: center; gap: 14px; }
 
     .app-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       background-color: #0D1C1F;
       border: 1px solid rgba(212, 174, 122, 0.30);
-      padding: 5px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -836,7 +853,7 @@
 
     .app-title {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -846,7 +863,7 @@
     .app-whisper {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--lantern);
       margin-top: 2px;
       transition: color 0.35s ease;
@@ -855,8 +872,8 @@
     .app-card.is-featured .app-whisper { color: var(--lantern-dim); }
 
     .app-desc {
-      font-size: 13.5px;
-      line-height: 1.68;
+      font-size: 14px;
+      line-height: 1.7;
       color: var(--ink-sub);
       font-weight: 400;
       transition: color 0.35s ease;
@@ -864,15 +881,14 @@
 
     .app-card.is-featured .app-desc { color: var(--ink-umber); }
 
-    /* Micro Specs Strip inside each card (explains status/license clearly) */
     .app-meta-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 12px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--line-dark);
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -888,16 +904,17 @@
       margin-top: auto;
       padding-top: 4px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .app-card .app-cta-btn {
       background-color: transparent;
       border: 1px solid var(--line-dark);
       color: var(--ink-cream);
-      padding: 10px 20px;
+      padding: 11px 22px;
     }
 
     .app-card.is-featured .app-cta-btn {
@@ -909,6 +926,12 @@
     .app-card.is-featured .app-cta-btn:hover {
       background-color: var(--river-mist);
       border-color: var(--river-mist);
+    }
+
+    .app-secondary-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .app-repo-link {
@@ -1005,7 +1028,6 @@
       font-weight: 300;
     }
 
-    /* Stack & MIT Clarity Bar */
     .stack-bar {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -1026,11 +1048,7 @@
       margin-bottom: 12px;
     }
 
-    .stack-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .stack-chip {
       font-family: var(--mono);
@@ -1057,13 +1075,10 @@
       color: var(--ink-muted);
     }
 
-    .mit-clarity strong {
-      color: var(--ink-cream);
-      font-weight: 500;
-    }
+    .mit-clarity strong { color: var(--ink-cream); font-weight: 500; }
 
     /* ============================================================
-       CHAPTER IV: PHILOSOPHY (62% Cream) + CONTACT (38% Rainy Night)
+       CHAPTER IV: PROFILE & PHILOSOPHY (62% Cream) + CONTACT (38% Dark)
        ============================================================ */
     .finale-section {
       position: relative;
@@ -1114,32 +1129,10 @@
       filter: contrast(1.04) saturate(0.98) brightness(0.96);
     }
 
-    .engawa-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 40px 20px 18px;
-      background: linear-gradient(to top, rgba(7, 18, 20, 0.86) 0%, transparent 100%);
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 13px;
-      line-height: 1.55;
-      color: rgba(239, 230, 213, 0.94);
-    }
-
     .how-panel {
       display: flex;
       flex-direction: column;
       justify-content: center;
-    }
-
-    .how-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 15px;
-      color: var(--lantern-dim);
-      margin-bottom: 6px;
     }
 
     .how-title {
@@ -1212,15 +1205,6 @@
     .how-key span { font-family: var(--serif); font-size: 14px; color: var(--lantern-dim); }
     .how-val { font-size: 13.5px; color: var(--ink-umber); text-align: right; }
 
-    .how-note {
-      margin-top: 22px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 13.5px;
-      line-height: 1.72;
-      color: var(--ink-umber);
-    }
-
     /* Right 38% Rainy Night Contact Panel */
     .contact-panel {
       position: relative;
@@ -1234,15 +1218,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-    }
-
-    .contact-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 15px;
-      color: var(--lantern);
-      margin-bottom: 6px;
-      display: block;
     }
 
     .contact-title {
@@ -1360,11 +1335,8 @@
 
     @media (max-width: 1024px) {
       .navbar { padding: 18px 32px; }
-      .hero-body { padding: 20px 32px 64px; grid-template-columns: 1fr; align-items: start; }
-      .harbor-note { justify-self: start; }
       .catalog-section, .stack-section { padding: 84px 32px 56px; }
-      .sec-aside { text-align: left; }
-      .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
       .stack-bar { grid-template-columns: 1fr; }
       .mit-clarity { border-left: none; border-top: 1px solid var(--line-dark); padding-left: 0; padding-top: 18px; }
       .finale-section { grid-template-columns: 1fr; min-height: auto; }
@@ -1374,13 +1346,14 @@
     @media (max-width: 760px) {
       .hero-section, .catalog-section, .stack-section { min-height: auto; }
       .scroll-cue { display: none; }
-      .apps-grid, .standards-grid { grid-template-columns: 1fr; }
+      .apps-grid, .apps-grid.is-multi, .standards-grid { grid-template-columns: 1fr; }
       .philosophy-panel { grid-template-columns: 1fr; gap: 28px; }
       .engawa-frame { height: 280px; min-height: 0; }
     }
 
     @media (max-width: 600px) {
       .navbar { padding: 16px 20px; flex-wrap: wrap; }
+      .nav-right { gap: 12px; flex-wrap: wrap; }
       .nav-links { gap: 10px; font-size: 9.5px; }
       .hero-body { padding: 16px 20px 44px; }
       .catalog-section, .stack-section { padding: 76px 20px 44px; }
@@ -1395,42 +1368,49 @@
   <!-- Soft Lantern Cursor Glow -->
   <div class="lantern-cursor" id="lantern-cursor" aria-hidden="true"></div>
 
-  <!-- Floating Navigation (Always reachable, updates active section on scroll) -->
+  <!-- Floating Navigation + Discrete ES / EN Switcher -->
   <div class="navbar-wrap" id="navbar-wrap">
     <header class="navbar">
       <a class="nav-author" href="#top">Carlos Cruz Valencia</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#apps" data-nav="apps">APPS</a>
-        <span class="nav-dot" aria-hidden="true">•</span>
-        <a href="#stack" data-nav="stack">STACK</a>
-        <span class="nav-dot" aria-hidden="true">•</span>
-        <a href="#about" data-nav="about">ABOUT</a>
-        <span class="nav-dot" aria-hidden="true">•</span>
-        <a href="#contact" data-nav="contact">CONTACT</a>
-        <span class="nav-dot" aria-hidden="true">•</span>
-        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GITHUB ↗</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#apps" data-nav="apps" data-i18n="nav_apps">APPS</a>
+          <span class="nav-dot" aria-hidden="true">•</span>
+          <a href="#stack" data-nav="stack" data-i18n="nav_stack">STACK</a>
+          <span class="nav-dot" aria-hidden="true">•</span>
+          <a href="#about" data-nav="about" data-i18n="nav_about">ABOUT</a>
+          <span class="nav-dot" aria-hidden="true">•</span>
+          <a href="#contact" data-nav="contact" data-i18n="nav_contact">CONTACT</a>
+          <span class="nav-dot" aria-hidden="true">•</span>
+          <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GITHUB ↗</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
     </header>
   </div>
 
-  <!-- Quiet Vertical Chapter Thread (4 Chapters with hover tooltips) -->
+  <!-- Quiet Vertical Chapter Thread -->
   <aside class="chapter-rail" aria-label="Chapters">
-    <a class="chapter-dot is-active" href="#top" data-chapter="top" aria-label="Chapter I: Still Waters">
-      <span class="chapter-tip">I · Still Waters</span><i></i>
+    <a class="chapter-dot is-active" href="#top" data-chapter="top" aria-label="Home">
+      <span class="chapter-tip" data-i18n="rail_1">I · Home</span><i></i>
     </a>
-    <a class="chapter-dot" href="#apps" data-chapter="apps" aria-label="Chapter II: Selected Apps">
-      <span class="chapter-tip">II · Selected Apps</span><i></i>
+    <a class="chapter-dot" href="#apps" data-chapter="apps" aria-label="Selected Apps">
+      <span class="chapter-tip" data-i18n="rail_2">II · Selected Apps</span><i></i>
     </a>
-    <a class="chapter-dot" href="#stack" data-chapter="stack" aria-label="Chapter III: Stack & Standards">
-      <span class="chapter-tip">III · Stack &amp; Standards</span><i></i>
+    <a class="chapter-dot" href="#stack" data-chapter="stack" aria-label="Stack & Guarantees">
+      <span class="chapter-tip" data-i18n="rail_3">III · Stack &amp; Guarantees</span><i></i>
     </a>
-    <a class="chapter-dot" href="#about" data-chapter="about" aria-label="Chapter IV: Craft & Note">
-      <span class="chapter-tip">IV · Craft &amp; Note</span><i></i>
+    <a class="chapter-dot" href="#about" data-chapter="about" aria-label="About & Contact">
+      <span class="chapter-tip" data-i18n="rail_4">IV · About &amp; Contact</span><i></i>
     </a>
   </aside>
 
   <!-- ==========================================================
-       CHAPTER I: FULL-BLEED RAINY RIVER TWILIGHT HERO (100vh)
+       CHAPTER I: FULL-BLEED CENTERED RAINY RIVER HERO (100vh)
        ========================================================== -->
   <section class="hero-section" id="top" aria-label="Hero">
     <div class="hero-bg" aria-hidden="true">
@@ -1441,57 +1421,36 @@
 
     <div class="hero-body">
       <div class="hero-story">
-        <div class="chapter-label hero-enter hero-enter-1">Chapter I — Still Waters</div>
-        <h1 class="hero-title hero-enter hero-enter-2">
-          SOFTWARE FOR
-          <em>cold rain &amp; quiet minds.</em>
+        <h1 class="hero-title hero-enter hero-enter-1">
+          <span data-i18n="hero_line1">TOOLS TO INSPECT</span>
+          <em data-i18n="hero_line2">and understand.</em>
         </h1>
-        <p class="hero-desc hero-enter hero-enter-3">
-          Most software shouts for your attention. This is an independent harbor of local-first utilities—system auditing, network power control, and upcoming media &amp; security tools—built to stay beside you in silence, without clouds, accounts, or distant eyes watching.
+        <p class="hero-desc hero-enter hero-enter-2" data-i18n="hero_desc">
+          Local-first software built to analyze, audit, and control your systems in silence.
         </p>
-        <div class="hero-actions hero-enter hero-enter-4">
-          <a class="btn-pill btn-cream" href="#apps">EXPLORE THE HARBOR →</a>
-          <a class="btn-pill btn-glass" href="#stack">OUR STANDARDS</a>
+        <div class="hero-actions hero-enter hero-enter-3">
+          <a class="btn-pill btn-cream" href="#apps" data-i18n="hero_cta_apps">EXPLORE APPS →</a>
+          <a class="btn-pill btn-glass" href="#contact" data-i18n="hero_cta_contact">GET IN TOUCH</a>
         </div>
       </div>
-
-      <aside class="harbor-note hero-enter hero-enter-5" aria-label="Field note">
-        <div class="harbor-note-top">
-          <span>FIELD NOTE</span>
-          <span id="harbor-clock">--:--</span>
-        </div>
-        <p class="harbor-note-quote">
-          «Like a river at dusk, good software should carry real weight without making a sound.»
-        </p>
-        <div class="harbor-note-meta">
-          <span>100% LOCAL-FIRST</span>
-          <span>MIT OPEN SOURCE</span>
-        </div>
-      </aside>
     </div>
 
     <a class="scroll-cue" href="#apps" aria-label="Scroll to Selected Apps">
-      <span>SCROLL</span>
+      <span data-i18n="scroll_cue">SCROLL</span>
       <span class="scroll-line" aria-hidden="true"></span>
     </a>
   </section>
 
   <!-- ==========================================================
-       CHAPTER II: SELECTED APPS EXHIBITION (100vh)
+       CHAPTER II: SELECTED APPS — 2 REAL APPS CENTERED (100vh)
        ========================================================== -->
   <section class="catalog-section" id="apps" aria-label="Selected Applications">
     <div class="catalog-inner">
       <div class="catalog-head reveal">
-        <div>
-          <span class="ornament-kicker">Chapter II — Instruments &amp; Vessels</span>
-          <div class="ornament-row">
-            <span class="ornament-line" aria-hidden="true"></span>
-            <h2 class="sec-title">SELECTED APPS</h2>
-          </div>
+        <div class="ornament-row">
+          <span class="ornament-line" aria-hidden="true"></span>
+          <h2 class="sec-title" data-i18n="apps_title">SELECTED APPS</h2>
         </div>
-        <p class="sec-aside">
-          Small, deliberate instruments built to endure—hover any vessel to focus, inspect its purpose, and open its official page.
-        </p>
       </div>
 
       <div class="apps-grid" id="apps-grid"></div>
@@ -1500,326 +1459,473 @@
 
   <!-- ==========================================================
        CHAPTER III: ARCHITECTURE, STACK & GUARANTEES (100vh)
-       ============================================================ -->
+       ========================================================== -->
   <section class="stack-section" id="stack" aria-label="Engineering Standards and Stack">
     <div class="stack-inner">
       <div class="stack-head reveal">
-        <div>
-          <span class="ornament-kicker">Chapter III — Beneath the Surface</span>
-          <div class="ornament-row">
-            <span class="ornament-line" aria-hidden="true"></span>
-            <h2 class="sec-title">STACK &amp; GUARANTEES</h2>
-          </div>
+        <div class="ornament-row">
+          <span class="ornament-line" aria-hidden="true"></span>
+          <h2 class="sec-title" data-i18n="stack_title">SECURITY &amp; GUARANTEES</h2>
         </div>
-        <p class="sec-aside">
-          Every utility published here follows the same non-negotiable engineering standards before a single release goes live.
-        </p>
       </div>
 
       <div class="standards-grid">
         <article class="standard-card reveal">
           <span class="standard-num">01</span>
-          <h3>Strictly Local Execution</h3>
-          <p>Every tool runs natively on your own hardware and works inside air-gapped local networks. No accounts, no subscriptions, and no remote servers required to operate.</p>
+          <h3 data-i18n="std1_title">Air-Gapped &amp; Offline Ready</h3>
+          <p data-i18n="std1_desc">Every application executes strictly on local hardware with zero cloud dependencies—ready for isolated workstations and industrial LANs without internet access.</p>
         </article>
 
         <article class="standard-card reveal delay-1">
           <span class="standard-num">02</span>
-          <h3>Zero Telemetry &amp; No AI Harvesting</h3>
-          <p>Neither the applications nor this site collect analytics, usage metrics, or trackers. Your files, logs, and activity are never extracted or used to train AI models.</p>
+          <h3 data-i18n="std2_title">Zero Telemetry &amp; No AI Harvesting</h3>
+          <p data-i18n="std2_desc">No analytics, crash-report phoning home, or hidden trackers in the apps or on this website. Your logs, network topology, and files are never collected or used to train AI.</p>
         </article>
 
         <article class="standard-card reveal delay-2">
           <span class="standard-num">03</span>
-          <h3>Line-by-Line Auditability</h3>
-          <p>Source code is open and verifiable on GitHub with no obfuscated binaries or hidden background tasks—so you always know exactly what touches your system.</p>
+          <h3 data-i18n="std3_title">Verifiable Code &amp; Integrity</h3>
+          <p data-i18n="std3_desc">100% public source code on GitHub with no obfuscated payloads, paired with forensic SHA-256 audit logging where critical operations require traceability.</p>
         </article>
 
         <article class="standard-card reveal delay-3">
           <span class="standard-num">04</span>
-          <h3>Built for Longevity</h3>
-          <p>Designed to stay fast, lightweight, and reversible. Whether auditing services, staging fleet wake-ups, or processing media, control remains entirely in your hands.</p>
+          <h3 data-i18n="std4_title">Reversible Admin Control</h3>
+          <p data-i18n="std4_desc">No vendor lock-in or invasive resident bloatware. Operations on services, firewall rules, or fleet power schedules remain transparent, explicit, and reversible.</p>
         </article>
       </div>
 
       <div class="stack-bar reveal delay-1">
         <div>
-          <div class="stack-tags-label">Core Technologies &amp; Craft</div>
+          <div class="stack-tags-label" data-i18n="stack_label">Verification &amp; Trust Checklist</div>
           <div class="stack-tags">
-            <span class="stack-chip">TypeScript</span>
-            <span class="stack-chip">Python</span>
-            <span class="stack-chip">Rust</span>
-            <span class="stack-chip">Native System APIs</span>
-            <span class="stack-chip">Headless CLI</span>
-            <span class="stack-chip">SHA-256 Audit</span>
-            <span class="stack-chip">Air-Gapped Ready</span>
-            <span class="stack-chip">MIT License</span>
+            <span class="stack-chip" data-i18n="chip_1">0 External Connections</span>
+            <span class="stack-chip" data-i18n="chip_2">0 Cookies / Trackers</span>
+            <span class="stack-chip" data-i18n="chip_3">Public Source Repository</span>
+            <span class="stack-chip">SHA-256 Audit Logs</span>
+            <span class="stack-chip">Air-Gapped LAN</span>
+            <span class="stack-chip" data-i18n="chip_mit">MIT Open-Source License</span>
           </div>
         </div>
-        <p class="mit-clarity">
-          <strong>Open-Source Notice (MIT):</strong> All tools are provided <em>as is</em> without warranty. Because system, network, and power utilities act directly on your environment, always review actions before applying them in production.
+        <p class="mit-clarity" data-i18n-html="mit_notice">
+          <strong>Open-Source Responsibility (MIT):</strong> Tools are distributed <em>as is</em> without warranty. Because system, firewall, and power utilities act directly on your infrastructure, always validate actions in your environment.
         </p>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================
-       CHAPTER IV: PHILOSOPHY (62% Cream) + CONTACT (38% Rainy Night)
+       CHAPTER IV: DEVELOPER PROFILE (62% Cream) + CONTACT (38% Dark)
        ========================================================== -->
-  <section class="finale-section" id="about" aria-label="Philosophy and Contact">
+  <section class="finale-section" id="about" aria-label="About and Contact">
     <div class="philosophy-panel">
       <div class="engawa-frame reveal">
         <img src="assets/engawa-garden.jpg" alt="Wooden veranda opening onto a quiet rain-washed green garden" loading="lazy" />
-        <div class="engawa-caption">
-          «A room stays calm when nothing inside it asks for your attention.»
-        </div>
       </div>
 
       <div class="how-panel reveal delay-1">
-        <span class="how-kicker">Chapter IV — How Things Endure</span>
-        <h2 class="how-title">HOW I BUILD</h2>
-        <p class="how-story">
-          Shaped on cold, rainy afternoons by Carlos Cruz Valencia for people who still believe a computer should belong wholly to the person sitting in front of it.
+        <h2 class="how-title" data-i18n="about_title">ABOUT ME</h2>
+        <p class="how-story" data-i18n="about_story">
+          I'm Carlos Cruz Valencia—a software &amp; web developer with a background in sound engineering. I combine technical precision from live/studio audio with clean Python engineering to build practical utilities, automation workflows, and web experiences.
         </p>
         <ul class="how-list">
           <li class="how-row">
-            <span class="how-key"><span>01</span> ARCHITECTURE</span>
-            <span class="how-val">Local-First, Offline</span>
+            <span class="how-key"><span>01</span> <em style="font-style:normal;" data-i18n="row1_k">PROFILE</em></span>
+            <span class="how-val" data-i18n="row1_v">Software &amp; Web Dev · Sound Tech</span>
           </li>
           <li class="how-row">
-            <span class="how-key"><span>02</span> PRIVACY</span>
-            <span class="how-val">Zero Telemetry &amp; Data Sovereignty</span>
+            <span class="how-key"><span>02</span> <em style="font-style:normal;" data-i18n="row2_k">SPECIALTIES</em></span>
+            <span class="how-val" data-i18n="row2_v">System Diagnostics, LAN Tools, Audio &amp; Web</span>
           </li>
           <li class="how-row">
-            <span class="how-key"><span>03</span> CORE STACK</span>
-            <span class="how-val">TypeScript, Python, Rust</span>
+            <span class="how-key"><span>03</span> <em style="font-style:normal;" data-i18n="row3_k">TECH STACK</em></span>
+            <span class="how-val" data-i18n="row3_v">Python (CLI &amp; GUI), HTML/CSS/JS, Networking</span>
           </li>
           <li class="how-row">
-            <span class="how-key"><span>04</span> INTERFACE</span>
-            <span class="how-val">Keyboard-Driven, Minimal</span>
+            <span class="how-key"><span>04</span> <em style="font-style:normal;" data-i18n="row4_k">COLLABORATION</em></span>
+            <span class="how-val" data-i18n="row4_v">Custom Tools, Web Projects &amp; Tech Roles</span>
           </li>
         </ul>
-        <p class="how-note">
-          Independent software across system diagnostics, networking, audio, image processing, and security—released openly under the MIT license.
-        </p>
       </div>
     </div>
 
     <div class="contact-panel" id="contact">
       <div class="reveal delay-1">
-        <span class="contact-kicker">A Quiet Note</span>
-        <h2 class="contact-title">LEAVE A NOTE BY THE HARBOR</h2>
-        <p class="contact-lead">
-          Whether it is a tool idea, a bug report, or a shared craft—send a draft via your mail app or copy the address directly.
+        <h2 class="contact-title" data-i18n="contact_title">LET'S BUILD SOMETHING CLEAR</h2>
+        <p class="contact-lead" data-i18n="contact_lead">
+          Looking to collaborate, discuss a project, or share feedback on any tool? Send a note or copy my address directly.
         </p>
 
         <form class="contact-form" id="contact-form" novalidate>
           <div class="field">
-            <label for="contact-name">NAME</label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+            <label for="contact-name" data-i18n="lbl_name">NAME</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="ph_name" required />
           </div>
 
           <div class="field">
-            <label for="contact-email">EMAIL</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required />
+            <label for="contact-email" data-i18n="lbl_email">EMAIL</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" data-i18n-placeholder="ph_email" required />
           </div>
 
           <div class="field">
-            <label for="contact-message">MESSAGE</label>
-            <textarea id="contact-message" name="message" placeholder="Write your note here..." required></textarea>
+            <label for="contact-message" data-i18n="lbl_message">MESSAGE</label>
+            <textarea id="contact-message" name="message" placeholder="Tell me about your project or inquiry..." data-i18n-placeholder="ph_message" required></textarea>
           </div>
 
           <div class="contact-actions">
-            <button type="submit" class="btn-pill btn-cream">SEND NOTE →</button>
-            <button type="button" class="copy-email-btn" id="copy-email-btn">COPY EMAIL</button>
+            <button type="submit" class="btn-pill btn-cream" data-i18n="btn_send">SEND MESSAGE →</button>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="btn_copy">COPY EMAIL</button>
           </div>
           <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
         </form>
 
-        <div class="direct-links">
+        <div class="direct-links" id="direct-links">
           <a href="mailto:a2carcruzinfo@gmail.com">a2carcruzinfo@gmail.com</a>
           <span>•</span>
-          <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">github.com/Carloscruzvalencia ↗</a>
+          <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Application screenshot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close">ESC · CLOSE</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
   <script>
+    const I18N = {
+      en: {
+        nav_apps: "APPS",
+        nav_stack: "TRUST",
+        nav_about: "ABOUT",
+        nav_contact: "CONTACT",
+        rail_1: "I · Home",
+        rail_2: "II · Selected Apps",
+        rail_3: "III · Security & Guarantees",
+        rail_4: "IV · About & Contact",
+        hero_line1: "TOOLS TO INSPECT",
+        hero_line2: "and understand.",
+        hero_desc: "Local-first software built to analyze, audit, and control your systems in silence.",
+        hero_cta_apps: "EXPLORE APPS →",
+        hero_cta_contact: "GET IN TOUCH",
+        scroll_cue: "SCROLL",
+        apps_title: "SELECTED APPS",
+        stack_title: "SECURITY & GUARANTEES",
+        std1_title: "Air-Gapped & Offline Ready",
+        std1_desc: "Every application executes strictly on local hardware with zero cloud dependencies—ready for isolated workstations and industrial LANs without internet access.",
+        std2_title: "Zero Telemetry & No AI Harvesting",
+        std2_desc: "No analytics, crash-report phoning home, or hidden trackers in the apps or on this website. Your logs, network topology, and files are never collected or used to train AI.",
+        std3_title: "Verifiable Code & Integrity",
+        std3_desc: "100% public source code on GitHub with no obfuscated payloads, paired with forensic SHA-256 audit logging where critical operations require traceability.",
+        std4_title: "Reversible Admin Control",
+        std4_desc: "No vendor lock-in or invasive resident bloatware. Operations on services, firewall rules, or fleet power schedules remain transparent, explicit, and reversible.",
+        stack_label: "Verification & Trust Checklist",
+        chip_1: "0 External Connections",
+        chip_2: "0 Cookies / Trackers",
+        chip_3: "Public Source Repository",
+        chip_mit: "MIT Open-Source License",
+        mit_notice: "<strong>Open-Source Responsibility (MIT):</strong> Tools are distributed <em>as is</em> without warranty. Because system, firewall, and power utilities act directly on your infrastructure, always validate actions in your environment.",
+        about_title: "ABOUT ME",
+        about_story: "I'm Carlos Cruz Valencia—a software & web developer with a background in sound engineering. I combine technical precision from live/studio audio with clean Python engineering to build practical utilities, automation workflows, and web experiences.",
+        row1_k: "PROFILE",
+        row1_v: "Software & Web Dev · Sound Tech",
+        row2_k: "SPECIALTIES",
+        row2_v: "System Diagnostics, LAN Tools, Audio & Web",
+        row3_k: "TECH STACK",
+        row3_v: "Python (CLI & GUI), HTML/CSS/JS, Networking",
+        row4_k: "COLLABORATION",
+        row4_v: "Custom Tools, Web Projects & Tech Roles",
+        contact_title: "WORK WITH ME",
+        contact_lead: "Need a custom local utility, a web project, or looking to collaborate? Send a message or copy my email directly.",
+        lbl_name: "NAME",
+        lbl_email: "EMAIL",
+        lbl_message: "MESSAGE",
+        ph_name: "Your name",
+        ph_email: "you@domain.com",
+        ph_message: "Tell me about your project, role, or inquiry...",
+        btn_send: "SEND MESSAGE →",
+        btn_copy: "COPY EMAIL",
+        btn_copied: "COPIED ✓",
+        fb_missing: "Please fill in name, email, and message.",
+        fb_copied: "Copied a2carcruzinfo@gmail.com to your clipboard.",
+        fb_opening: "Opening your mail client with your note.",
+        cta_explore: "EXPLORE APP ↗",
+        cta_download: "DOWNLOAD ↗",
+        cta_source: "SOURCE ↗",
+        zoom_hint: "Enlarge screenshot",
+        lb_close: "ESC · CLOSE"
+      },
+      es: {
+        nav_apps: "APPS",
+        nav_stack: "GARANTÍAS",
+        nav_about: "SOBRE MÍ",
+        nav_contact: "CONTACTO",
+        rail_1: "I · Inicio",
+        rail_2: "II · Aplicaciones",
+        rail_3: "III · Seguridad y Garantías",
+        rail_4: "IV · Sobre Mí y Contacto",
+        hero_line1: "HERRAMIENTAS PARA",
+        hero_line2: "analizar y entender.",
+        hero_desc: "Software local creado para auditar, revisar y controlar tus sistemas en silencio.",
+        hero_cta_apps: "EXPLORAR APPS →",
+        hero_cta_contact: "CONTACTAR",
+        scroll_cue: "BAJAR",
+        apps_title: "APLICACIONES",
+        stack_title: "SEGURIDAD Y GARANTÍAS",
+        std1_title: "Air-Gapped y 100 % sin conexión",
+        std1_desc: "Cada aplicación se ejecuta íntegramente en tu propio equipo sin depender de la nube: listas para puestos independientes y redes industriales aisladas sin internet.",
+        std2_title: "Cero telemetría ni datos para IA",
+        std2_desc: "Sin analíticas, informes ocultos ni rastreadores ni en las apps ni en esta web. Tus registros, red y archivos jamás se extraen ni se usan para entrenar modelos de IA.",
+        std3_title: "Código verificable e integridad",
+        std3_desc: "Código fuente 100 % público en GitHub sin binarios ofuscados, acompañado de registros de auditoría con integridad SHA-256 en operaciones críticas.",
+        std4_title: "Control reversible del sistema",
+        std4_desc: "Sin ecosistemas cerrados ni procesos residentes invasivos. Cada acción sobre servicios, reglas de firewall o encendido en red es explícita, transparente y reversible.",
+        stack_label: "Lista de Verificación del Software",
+        chip_1: "0 Conexiones Externas",
+        chip_2: "0 Cookies / Rastreadores",
+        chip_3: "Repositorio Público Auditable",
+        chip_mit: "Licencia Open-Source MIT",
+        mit_notice: "<strong>Responsabilidad Open-Source (MIT):</strong> Las herramientas se distribuyen <em>tal cual</em>, sin garantías. Al operar directamente sobre servicios, firewall o energía, valida siempre cada acción en tu entorno.",
+        about_title: "SOBRE MÍ",
+        about_story: "Soy Carlos Cruz Valencia, desarrollador de software y web con formación como técnico de sonido. Uno la precisión técnica del mundo del audio con el desarrollo en Python para crear utilidades prácticas, automatización en red y proyectos web claros.",
+        row1_k: "PERFIL",
+        row1_v: "Desarrollador Software y Web · Téc. Sonido",
+        row2_k: "ESPECIALIDADES",
+        row2_v: "Diagnóstico, Redes LAN, Audio y Web",
+        row3_k: "TECNOLOGÍAS",
+        row3_v: "Python (CLI y GUI), HTML/CSS/JS, Redes",
+        row4_k: "COLABORACIÓN",
+        row4_v: "Proyectos a medida, Web y Empleo",
+        contact_title: "TRABAJEMOS JUNTOS",
+        contact_lead: "¿Necesitas una utilidad local a medida, un proyecto web o quieres proponer una colaboración? Escríbeme o copia mi correo directamente.",
+        lbl_name: "NOMBRE",
+        lbl_email: "CORREO",
+        lbl_message: "MENSAJE",
+        ph_name: "Tu nombre",
+        ph_email: "tu@correo.com",
+        ph_message: "Cuéntame sobre tu proyecto, propuesta o consulta...",
+        btn_send: "ENVIAR MENSAJE →",
+        btn_copy: "COPIAR CORREO",
+        btn_copied: "COPIADO ✓",
+        fb_missing: "Por favor, completa nombre, correo y mensaje.",
+        fb_copied: "Copiado a2carcruzinfo@gmail.com al portapapeles.",
+        fb_opening: "Abriendo tu cliente de correo con el borrador.",
+        cta_explore: "ABRIR WEB ↗",
+        cta_download: "DESCARGAR ↗",
+        cta_source: "CÓDIGO ↗",
+        zoom_hint: "Ampliar captura",
+        lb_close: "ESC · CERRAR"
+      }
+    };
+
     /**
-     * Application Catalog.
+     * Optional Social / Professional Links (set url to display automatically in navbar & contact).
+     */
+    const SOCIAL_LINKS = [
+      // { label: "LINKEDIN ↗", shortLabel: "LinkedIn ↗", url: "https://www.linkedin.com/in/..." }
+    ];
+
+    /**
+     * Application Catalog (2 real active apps; add more objects here anytime).
      */
     const APPS = [
       {
         num: "01",
         id: "nesasio",
         name: "NESASIO",
-        whisper: "Watches over the system in silence.",
-        tag: "SYSTEM · LOCAL-FIRST",
+        tag: { en: "SYSTEM · PYTHON", es: "SISTEMA · PYTHON" },
+        whisper: {
+          en: "Watches over the system in silence.",
+          es: "Vigila el sistema en silencio."
+        },
         featured: false,
         logo: "assets/nesasio-logo.png",
-        mockup: "editor",
-        description:
-          "Native real-time system & security analyzer: 181 auditable services, Guardian Mode, Firewall 1-click, SMART & Drivers.",
-        meta: ["v1.0.0", "100% Local", "MIT"],
-        ctaLabel: "EXPLORE APP ↗",
+        screenshot: "assets/nesasio-preview.jpg",
+        description: {
+          en: "Native real-time system & security analyzer: 181 auditable services, Guardian Mode, Firewall 1-click, SMART monitoring, Drivers & deep cleanup.",
+          es: "Suite nativa de auditoría y seguridad en tiempo real: 181 servicios auditables, Modo Guardián, Firewall en 1 clic, monitorización SMART, Drivers y limpieza profunda."
+        },
+        meta: {
+          en: ["v1.0.0", "Python · Local", "MIT"],
+          es: ["v1.0.0", "Python · Local", "MIT"]
+        },
         webUrl: "https://carloscruzvalencia.github.io/Nesasio-WindowsAnalyzer/",
+        releaseUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer/releases/latest",
         repoUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer"
       },
       {
         num: "02",
         id: "kestrelwol",
         name: "KESTRELWOL",
-        whisper: "Wakes distant machines without a surge.",
-        tag: "FEATURED · NETWORK",
+        tag: { en: "FEATURED · PYTHON", es: "DESTACADA · PYTHON" },
+        whisper: {
+          en: "Wakes distant machines without a surge.",
+          es: "Despierta equipos remotos sin picos eléctricos."
+        },
         featured: true,
         logo: "assets/kestrelwol-logo.png",
-        mockup: "timeline",
-        description:
-          "Offline-first industrial Wake-on-LAN & fleet control with staggered anti-inrush protection, SHA-256 audit & CLI.",
-        meta: ["Air-Gapped", "CLI + GUI", "MIT"],
-        ctaLabel: "EXPLORE APP ↗",
+        screenshot: "assets/kestrelwol-preview.svg",
+        description: {
+          en: "Offline-first industrial Wake-on-LAN & fleet control with staggered anti-inrush protection, SHA-256 forensic audit, 1-click RDP/SSH & headless CLI.",
+          es: "Plataforma industrial offline-first de Wake-on-LAN y gestión de flotas con protección escalonada anti-inrush, auditoría forense SHA-256, RDP/SSH en 1 clic y CLI."
+        },
+        meta: {
+          en: ["Air-Gapped", "Python · CLI + GUI", "MIT"],
+          es: ["Air-Gapped", "Python · CLI + GUI", "MIT"]
+        },
         webUrl: "https://carloscruzvalencia.github.io/KestrelWOL/",
+        releaseUrl: "",
         repoUrl: "https://github.com/Carloscruzvalencia/KestrelWOL"
-      },
-      {
-        num: "03",
-        id: "open-lab",
-        name: "OPEN LAB",
-        whisper: "Shaped for sound, image, and solitude.",
-        tag: "UTILITY · MEDIA & LAB",
-        featured: false,
-        logo: "",
-        mockup: "dropzone",
-        description:
-          "Fast, zero-telemetry local utilities in progress for audio, image processing, and security—crafted in the open.",
-        meta: ["In Progress", "Audio · Image", "MIT"],
-        ctaLabel: "VIEW GITHUB ↗",
-        webUrl: "https://github.com/Carloscruzvalencia",
-        repoUrl: "https://github.com/Carloscruzvalencia"
       }
     ];
 
-    function buildPreviewHtml(app) {
-      const logoImg = app.logo ? `<img src="${app.logo}" alt="" />` : "";
+    let currentLang = (function detectLang() {
+      try {
+        const saved = localStorage.getItem("ccv_lang");
+        if (saved === "en" || saved === "es") return saved;
+      } catch {}
+      const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "en").toLowerCase();
+      return browserLang.startsWith("es") ? "es" : "en";
+    })();
 
-      if (app.mockup === "editor") {
-        return `
-          <div class="app-preview" aria-hidden="true">
-            <div class="preview-bar">
-              <div class="preview-dots"><span></span><span></span><span></span></div>
-              <div class="preview-win-label">${logoImg}<span>Nesasio</span></div>
-            </div>
-            <div class="preview-body">
-              <div class="mock-editor">
-                <div class="mock-ed-side"><span></span><span></span><span></span><span></span></div>
-                <div class="mock-ed-main">
-                  <div class="mock-ed-heading"><span>System Audit</span><em>181 OK</em></div>
-                  <div class="mock-ed-line"></div>
-                  <div class="mock-ed-line w75"></div>
-                  <div class="mock-ed-line w55"></div>
-                  <div class="mock-ed-grid">
-                    <div class="mock-ed-pill">GUARDIAN</div>
-                    <div class="mock-ed-pill">FIREWALL</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
+    /* Render optional professional links (e.g. LinkedIn) when configured */
+    (function initSocialLinks() {
+      if (!SOCIAL_LINKS.length) return;
+      const navLinks = document.querySelector(".nav-links");
+      const directLinks = document.getElementById("direct-links");
+      SOCIAL_LINKS.forEach((item) => {
+        if (!item.url) return;
+        if (navLinks) {
+          const dot = document.createElement("span");
+          dot.className = "nav-dot";
+          dot.setAttribute("aria-hidden", "true");
+          dot.textContent = "•";
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = item.label;
+          navLinks.appendChild(dot);
+          navLinks.appendChild(a);
+        }
+        if (directLinks) {
+          const sep = document.createElement("span");
+          sep.textContent = "•";
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = item.shortLabel || item.label;
+          directLinks.appendChild(sep);
+          directLinks.appendChild(a);
+        }
+      });
+    })();
 
-      if (app.mockup === "timeline") {
-        return `
-          <div class="app-preview" aria-hidden="true">
-            <div class="preview-bar">
-              <div class="preview-dots"><span></span><span></span><span></span></div>
-              <div class="preview-win-label">${logoImg}<span>KestrelWOL</span></div>
-            </div>
-            <div class="preview-body">
-              <div class="mock-timeline">
-                <div class="mock-tl-head"><span>POWER SEQUENCE</span><span>ANTI-INRUSH · SHA-256</span></div>
-                <div class="mock-tl-track">
-                  <div class="mock-tl-row">
-                    <span class="mock-tl-node dark">NODE 01</span>
-                    <span class="mock-tl-line"></span>
-                    <span class="mock-tl-node">+2.5s · NODE 02</span>
-                  </div>
-                  <div class="mock-tl-row">
-                    <span class="mock-tl-node">WOL PACKET</span>
-                    <span class="mock-tl-line"></span>
-                    <span class="mock-tl-node dark">VERIFIED</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
+    /* Screenshot Lightbox */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
 
+    function openLightbox(src, title) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      if (lightboxCaption) lightboxCaption.textContent = title;
+      if (lightboxClose) lightboxClose.textContent = I18N[currentLang].lb_close;
+      lightbox.classList.add("is-open");
+    }
+
+    function closeLightbox() {
+      if (lightbox) lightbox.classList.remove("is-open");
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function buildPreviewHtml(app, lang) {
+      const hint = I18N[lang].zoom_hint;
       return `
-        <div class="app-preview" aria-hidden="true">
-          <div class="preview-bar">
-            <div class="preview-dots"><span></span><span></span><span></span></div>
-            <div class="preview-win-label"><span>Local Utility</span></div>
-          </div>
-          <div class="preview-body">
-            <div class="mock-dropzone">
-              <div class="mock-drop-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path d="M8 2.5V10.5M8 2.5L5 5.5M8 2.5L11 5.5M3 12.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="mock-drop-text">Drag &amp; drop to process asset</div>
-              <div class="mock-drop-sub">Audio · Image · Security · 100% Local</div>
-            </div>
-          </div>
+        <div class="app-preview" role="button" tabindex="0" data-preview-src="${app.screenshot}" data-preview-title="${app.name} — ${app.tag[lang]}" aria-label="${hint}: ${app.name}">
+          <img src="${app.screenshot}" alt="Screenshot of ${app.name}" loading="lazy" />
+          <span class="preview-zoom-pill">${hint}</span>
         </div>
       `;
     }
 
-    (function initCatalog() {
+    let focusedAppIdx = APPS.findIndex((a) => a.featured);
+    if (focusedAppIdx < 0) focusedAppIdx = 0;
+
+    function renderApps(lang, alreadyRevealed) {
       const grid = document.getElementById("apps-grid");
       if (!grid) return;
 
+      grid.classList.toggle("is-multi", APPS.length >= 3);
+      grid.innerHTML = "";
+      const dict = I18N[lang];
       const defaultFeaturedIdx = APPS.findIndex((a) => a.featured);
       const cards = [];
 
       APPS.forEach((app, idx) => {
         const card = document.createElement("article");
-        const delayClass = idx === 1 ? " delay-1" : idx === 2 ? " delay-2" : "";
-        card.className = "app-card reveal" + delayClass + (app.featured ? " is-featured" : "");
+        const revealClass = alreadyRevealed ? " is-visible" : (idx === 1 ? " delay-1" : "");
+        card.className = "app-card reveal" + revealClass + (idx === focusedAppIdx ? " is-featured" : "");
 
-        const repoMarkup = app.repoUrl && app.repoUrl !== app.webUrl
-          ? `<a class="app-repo-link" href="${app.repoUrl}" target="_blank" rel="noopener">SOURCE ↗</a>`
+        const emblemHtml = `<div class="app-emblem"><img src="${app.logo}" alt="Logo ${app.name}" /></div>`;
+        const metaHtml = (app.meta[lang] || []).map((m) => `<span>${m}</span>`).join("<span>·</span>");
+        const dlHtml = app.releaseUrl
+          ? `<a class="app-repo-link" href="${app.releaseUrl}" target="_blank" rel="noopener">${dict.cta_download}</a>`
           : "";
-
-        const emblemHtml = app.logo
-          ? `<div class="app-emblem"><img src="${app.logo}" alt="Logo ${app.name}" /></div>`
-          : `<div class="app-emblem" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6" stroke="#D4AE7A" stroke-width="1.4"/><circle cx="10" cy="10" r="2" fill="#EFE6D5"/></svg></div>`;
-
-        const metaHtml = (app.meta || []).map((m) => `<span>${m}</span>`).join("<span>·</span>");
 
         card.innerHTML = `
           <div class="app-card-top">
             <span class="app-num">${app.num}</span>
-            <span class="app-card-tag">${app.tag}</span>
+            <span class="app-card-tag">${app.tag[lang]}</span>
           </div>
-          ${buildPreviewHtml(app)}
+          ${buildPreviewHtml(app, lang)}
           <div class="app-id-row">
             ${emblemHtml}
             <div>
               <h3 class="app-title">${app.name}</h3>
-              <div class="app-whisper">${app.whisper}</div>
+              <div class="app-whisper">${app.whisper[lang]}</div>
             </div>
           </div>
-          <p class="app-desc">${app.description}</p>
+          <p class="app-desc">${app.description[lang]}</p>
           <div class="app-meta-strip">${metaHtml}</div>
           <div class="app-actions">
-            <a class="btn-pill app-cta-btn" href="${app.webUrl}" target="_blank" rel="noopener">${app.ctaLabel}</a>
-            ${repoMarkup}
+            <a class="btn-pill app-cta-btn" href="${app.webUrl}" target="_blank" rel="noopener">${dict.cta_explore}</a>
+            <div class="app-secondary-links">
+              ${dlHtml}
+              <a class="app-repo-link" href="${app.repoUrl}" target="_blank" rel="noopener">${dict.cta_source}</a>
+            </div>
           </div>
         `;
+
+        const previewEl = card.querySelector(".app-preview");
+        if (previewEl) {
+          previewEl.addEventListener("click", () => openLightbox(app.screenshot, `${app.name} — ${app.tag[lang]}`));
+          previewEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(app.screenshot, `${app.name} — ${app.tag[lang]}`);
+            }
+          });
+        }
 
         card.addEventListener("mouseenter", () => setFocusedCard(idx));
         card.addEventListener("focusin", () => setFocusedCard(idx));
@@ -1829,24 +1935,53 @@
       });
 
       function setFocusedCard(activeIdx) {
+        focusedAppIdx = activeIdx;
         cards.forEach((c, i) => c.classList.toggle("is-featured", i === activeIdx));
       }
 
-      grid.addEventListener("mouseleave", () => {
+      grid.onmouseleave = () => {
         setFocusedCard(defaultFeaturedIdx >= 0 ? defaultFeaturedIdx : 0);
-      });
-    })();
+      };
+    }
 
-    /* Live Local Clock */
-    (function initClock() {
-      const el = document.getElementById("harbor-clock");
-      if (!el) return;
-      function update() {
-        el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      }
-      update();
-      setInterval(update, 15000);
-    })();
+    function applyLanguage(lang, isSwitch) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("ccv_lang", lang); } catch {}
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      renderApps(lang, isSwitch);
+    }
+
+    /* Language Switcher */
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.lang !== currentLang) {
+          applyLanguage(btn.dataset.lang, true);
+        }
+      });
+    });
+
+    applyLanguage(currentLang, false);
 
     /* Navbar Scroll Polish + Subtle Hero Parallax */
     (function initScrollAtmosphere() {
@@ -1939,13 +2074,14 @@
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
+          const dict = I18N[currentLang];
           try {
             await navigator.clipboard.writeText(EMAIL);
-            copyBtn.textContent = "COPIED ✓";
-            if (feedback) feedback.textContent = `Copied ${EMAIL} to your clipboard.`;
-            setTimeout(() => { copyBtn.textContent = "COPY EMAIL"; }, 2400);
+            copyBtn.textContent = dict.btn_copied;
+            if (feedback) feedback.textContent = dict.fb_copied;
+            setTimeout(() => { copyBtn.textContent = I18N[currentLang].btn_copy; }, 2400);
           } catch {
-            if (feedback) feedback.textContent = `Email: ${EMAIL}`;
+            if (feedback) feedback.textContent = EMAIL;
           }
         });
       }
@@ -1953,19 +2089,20 @@
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
+          const dict = I18N[currentLang];
           const name = form.name.value.trim();
           const email = form.email.value.trim();
           const message = form.message.value.trim();
 
           if (!name || !email || !message) {
-            feedback.textContent = "Please fill in name, email, and message.";
+            feedback.textContent = dict.fb_missing;
             return;
           }
 
           const subject = encodeURIComponent(`Portfolio Inquiry — ${name}`);
           const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
           window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-          feedback.textContent = "Opening your mail client with your note.";
+          feedback.textContent = dict.fb_opening;
         });
       }
     })();
