@@ -1,558 +1,1973 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carlos Cruz Valencia — Windows Open-Source Tools Hub</title>
-  <meta name="description" content="Catálogo oficial de herramientas nativas y open-source para Windows 10/11: Nesasio (Windows Analyzer) y KestrelWOL. 100 % locales, sin telemetría ni recolección de datos para entrenar IA, licencia MIT." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1115'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23262B36' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%232563EB'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%231F242D' stroke='%23262B36' stroke-width='1'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%231F242D' stroke='%23262B36' stroke-width='1'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%2310B981'/%3E%3C/svg%3E" />
+  <title>Carlos Cruz Valencia — Quiet Local-First Software</title>
+  <meta name="description" content="Independent catalog of local-first, open-source software by Carlos Cruz Valencia: Nesasio, KestrelWOL, and upcoming audio, image, and security tools. Zero telemetry, MIT licensed." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081315'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23D4AE7A' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23EFE6D5'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0F1115;
-      --surface: #161920;
-      --elevated: #1F242D;
-      --border: #262B36;
-      --border-hover: #3A4152;
-      --text: #F3F4F6;
-      --muted: #9CA3AF;
-      --dim: #6B7280;
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --ok: #10B981;
-      --warn: #F59E0B;
-      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
-      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      /* Cold Rainy River / Sea Darks + Warm Cream + Soft Lantern Amber */
+      --abyss: #071214;
+      --river-deep: #0B1B1E;
+      --river-mid: #10262A;
+      --river-mist: #193A3F;
+      --cream: #EFE6D5;
+      --cream-deep: #E2D4BC;
+      --linen: #DACBB2;
+      --lantern: #D4AE7A;
+      --lantern-dim: #9C7D54;
+
+      /* Text */
+      --ink-cream: #F1E9DA;
+      --ink-warm: #FAF6EE;
+      --ink-muted: #93AEAB;
+      --ink-sub: #B8CCC9;
+      --ink-dark: #121F20;
+      --ink-umber: #4B5553;
+
+      /* Dividers */
+      --line-dark: rgba(154, 190, 186, 0.16);
+      --line-dark-hi: rgba(212, 174, 122, 0.36);
+      --line-light: #D2C3AA;
+
+      /* Typography */
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      min-height: 100%;
+      background-color: var(--abyss);
+    }
+
     body {
-      background: var(--bg);
-      color: var(--text);
+      min-height: 100vh;
       font-family: var(--sans);
+      color: var(--ink-cream);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      background-color: var(--abyss);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--lantern);
+      color: var(--abyss);
     }
 
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    button, input, textarea { font: inherit; color: inherit; }
 
-    /* Header */
-    header {
-      position: sticky;
+    /* ============================================================
+       GLOBAL ATMOSPHERIC LAYER (Soft Lantern Cursor Glow)
+       ============================================================ */
+    .lantern-cursor {
+      position: fixed;
       top: 0;
-      z-index: 40;
-      background: rgba(22, 25, 32, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      left: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(
+        circle,
+        rgba(212, 174, 122, 0.14) 0%,
+        rgba(46, 110, 114, 0.08) 38%,
+        transparent 70%
+      );
+      transform: translate3d(-50%, -50%, 0);
+      opacity: 0;
+      transition: opacity 0.6s ease;
     }
-    .nav {
+
+    /* ============================================================
+       FLOATING TOP NAVIGATION (Always accessible, syncs with scroll)
+       ============================================================ */
+    .navbar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar-wrap.is-scrolled {
+      background-color: rgba(7, 18, 20, 0.80);
+      backdrop-filter: blur(12px);
+      border-bottom-color: rgba(154, 190, 186, 0.14);
+    }
+
+    .navbar {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 58px;
-      gap: 16px;
+      gap: 20px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
+
+    .nav-author {
+      font-family: var(--serif);
       font-size: 14px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
-      padding: 3px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .brand-mark span { display: block; background: var(--elevated); }
-    .brand-mark span:nth-child(1) { background: var(--accent); }
-    .brand-mark span:nth-child(4) { background: var(--ok); }
-    .brand-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--dim);
       letter-spacing: 0.08em;
-      padding-left: 10px;
-      border-left: 1px solid var(--border);
+      color: var(--ink-cream);
+      opacity: 0.88;
+      transition: opacity 0.25s ease, color 0.25s ease;
     }
+
+    .nav-author:hover {
+      opacity: 1;
+      color: var(--lantern);
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .nav-links a { transition: color 0.15s; }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 56px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-kicker {
+      gap: 18px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+    }
+
+    .nav-links a {
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink-warm); border-bottom-color: var(--lantern-dim); }
+    .nav-links a.is-active { color: var(--ink-warm); border-bottom-color: var(--lantern); }
+    .nav-dot { color: rgba(212, 174, 122, 0.42); user-select: none; }
+
+    /* ============================================================
+       VERTICAL CHAPTER RAIL (Right Edge, with hover labels)
+       ============================================================ */
+    .chapter-rail {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .chapter-rail::before {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(212, 174, 122, 0.38) 18%,
+        rgba(212, 174, 122, 0.38) 82%,
+        transparent
+      );
+    }
+
+    .chapter-dot {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .chapter-tip {
+      font-family: var(--mono);
+      font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: var(--ink-cream);
+      background-color: rgba(7, 18, 20, 0.86);
+      border: 1px solid rgba(212, 174, 122, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateX(6px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      white-space: nowrap;
     }
-    .hero h1 {
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
-      margin-bottom: 14px;
+
+    .chapter-dot:hover .chapter-tip,
+    .chapter-dot:focus-visible .chapter-tip {
+      opacity: 1;
+      transform: translateX(0);
     }
-    .hero-desc {
-      max-width: 720px;
-      color: var(--muted);
+
+    .chapter-dot i {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chapter-dot i::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: rgba(154, 190, 186, 0.45);
+      border: 1px solid rgba(7, 18, 20, 0.6);
+      transition: transform 0.35s var(--ease), background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .chapter-dot.is-active i::before {
+      transform: scale(1.55);
+      background-color: var(--lantern);
+      box-shadow: 0 0 14px rgba(212, 174, 122, 0.85);
+    }
+
+    /* ============================================================
+       REVEAL & ENTRANCE ANIMATIONS
+       ============================================================ */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-enter { opacity: 0; animation: heroFadeUp 1.0s var(--ease) forwards; }
+    .hero-enter-1 { animation-delay: 0.08s; }
+    .hero-enter-2 { animation-delay: 0.22s; }
+    .hero-enter-3 { animation-delay: 0.36s; }
+    .hero-enter-4 { animation-delay: 0.50s; }
+    .hero-enter-5 { animation-delay: 0.66s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+
+    /* Shared Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+
+    .btn-pill:hover { transform: translateY(-2px); }
+
+    .btn-cream {
+      background-color: var(--cream);
+      border: 1px solid var(--cream);
+      color: var(--ink-dark);
+      box-shadow: 0 10px 28px rgba(5, 12, 14, 0.35);
+    }
+
+    .btn-cream:hover {
+      background-color: var(--ink-warm);
+      border-color: var(--ink-warm);
+      box-shadow: 0 14px 34px rgba(212, 174, 122, 0.22);
+    }
+
+    .btn-glass {
+      background-color: rgba(11, 27, 30, 0.56);
+      border: 1px solid rgba(239, 230, 213, 0.34);
+      color: var(--ink-cream);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background-color: rgba(239, 230, 213, 0.14);
+      border-color: var(--lantern);
+      color: var(--ink-warm);
+    }
+
+    /* Section Header Pattern */
+    .ornament-kicker {
+      font-family: var(--serif);
+      font-style: italic;
       font-size: 15px;
-      margin-bottom: 24px;
+      color: var(--lantern);
+      display: block;
+      margin-bottom: 8px;
     }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-    }
-    .pill strong { color: var(--text); font-weight: 600; }
-    .pill.ok strong { color: var(--ok); }
 
-    /* Sections */
-    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
-    .sec-head {
+    .ornament-row {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      align-items: center;
       gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .sec-head h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .sec-head p { font-size: 14px; color: var(--muted); }
-    .sec-count {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
     }
 
-    /* App Catalog Grid */
+    .ornament-line {
+      width: 36px;
+      height: 1px;
+      background-color: var(--lantern-dim);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ornament-line::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: 0;
+      width: 5px;
+      height: 5px;
+      transform: rotate(45deg);
+      border: 1px solid var(--lantern);
+      background-color: var(--river-deep);
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-warm);
+      line-height: 1.1;
+    }
+
+    .sec-aside {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 390px;
+      text-align: right;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       CHAPTER I: FULL-BLEED CINEMATIC RAINY RIVER HERO (100vh)
+       ============================================================ */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--abyss);
+      padding-top: 76px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      display: block;
+      transform: scale(1.04);
+      animation: slowDrift 28s ease-in-out infinite alternate;
+      filter: contrast(1.04) saturate(0.92) brightness(0.78);
+    }
+
+    @keyframes slowDrift {
+      from { transform: scale(1.03) translate3d(0, 0, 0); }
+      to   { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+    }
+
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 36% 42% at 79% 60%, rgba(212, 174, 122, 0.16) 0%, transparent 68%),
+        linear-gradient(102deg, rgba(7, 17, 19, 0.90) 0%, rgba(10, 24, 27, 0.72) 44%, rgba(8, 20, 23, 0.34) 78%, rgba(7, 17, 19, 0.56) 100%),
+        linear-gradient(to top, rgba(7, 18, 20, 0.94) 0%, transparent 32%);
+      pointer-events: none;
+    }
+
+    .mist-band {
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      bottom: 8%;
+      height: 220px;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(ellipse 55% 65% at 50% 50%, rgba(147, 174, 171, 0.11) 0%, transparent 72%);
+      animation: mistGlide 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistGlide {
+      from { transform: translateX(-4%); opacity: 0.55; }
+      to   { transform: translateX(5%); opacity: 0.9; }
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 8;
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 56px 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-story {
+      align-self: center;
+      max-width: 690px;
+      padding-bottom: 24px;
+    }
+
+    .chapter-label {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--lantern);
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chapter-label::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background-color: var(--lantern);
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.6vw, 76px);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.07;
+      color: var(--ink-warm);
+      margin-bottom: 26px;
+      text-shadow: 0 12px 36px rgba(4, 10, 12, 0.55);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--cream);
+      display: block;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--ink-sub);
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Field Note Card (Bottom Right) */
+    .harbor-note {
+      justify-self: end;
+      max-width: 350px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(14, 32, 35, 0.74) 0%, rgba(8, 20, 22, 0.86) 100%);
+      border: 1px solid rgba(212, 174, 122, 0.28);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 48px rgba(4, 10, 12, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .harbor-note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lantern);
+    }
+
+    .harbor-note-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-cream);
+    }
+
+    .harbor-note-meta {
+      padding-top: 10px;
+      border-top: 1px solid rgba(154, 190, 186, 0.16);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(239, 230, 213, 0.68);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--lantern), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 1px;
+      height: 12px;
+      background-color: var(--ink-warm);
+      animation: dropCue 2.2s ease-in-out infinite;
+    }
+
+    @keyframes dropCue {
+      0%   { transform: translateY(0); opacity: 0; }
+      30%  { opacity: 1; }
+      100% { transform: translateY(48px); opacity: 0; }
+    }
+
+    /* ============================================================
+       CHAPTER II: SELECTED APPS EXHIBITION (100vh)
+       ============================================================ */
+    .catalog-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 84px 56px 56px;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 48%, rgba(36, 88, 92, 0.34) 0%, transparent 72%),
+        radial-gradient(ellipse 36% 32% at 50% 52%, rgba(212, 174, 122, 0.09) 0%, transparent 68%),
+        linear-gradient(180deg, #081315 0%, #0E2226 48%, #091619 100%);
+      border-top: 1px solid rgba(212, 174, 122, 0.20);
+      overflow: hidden;
+    }
+
+    .catalog-section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(212, 174, 122, 0.22) 25%,
+        rgba(154, 190, 186, 0.28) 50%,
+        rgba(212, 174, 122, 0.22) 75%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .catalog-inner {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 1248px;
+      margin: 0 auto;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
+
     .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      position: relative;
+      border-radius: 16px;
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      transition: border-color 0.15s;
+      gap: 15px;
+      background-color: #102427;
+      background-image: linear-gradient(165deg, rgba(24, 52, 56, 0.90) 0%, rgba(11, 25, 28, 0.96) 100%);
+      border: 1px solid var(--line-dark);
+      backdrop-filter: blur(10px);
+      color: var(--ink-cream);
+      box-shadow: 0 20px 44px rgba(3, 9, 10, 0.42);
+      transition:
+        transform 0.45s var(--ease),
+        border-color 0.4s ease,
+        color 0.35s ease,
+        box-shadow 0.45s ease;
     }
-    .app-card:hover { border-color: var(--border-hover); }
 
-    .app-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(165deg, #F5EEDF 0%, #E5D7BE 100%);
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease);
     }
-    .app-logo-wrap {
-      width: 56px;
-      height: 56px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+
+    .app-card > * { position: relative; z-index: 1; }
+
+    .app-card.is-featured {
+      border-color: rgba(212, 174, 122, 0.65);
+      color: var(--ink-dark);
+      transform: translateY(-6px);
+      box-shadow:
+        0 30px 66px rgba(3, 9, 10, 0.56),
+        0 0 46px rgba(212, 174, 122, 0.18);
+    }
+
+    .app-card.is-featured::before { opacity: 1; }
+
+    .app-card.is-featured .app-preview {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(18, 31, 32, 0.10);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-num {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--lantern);
+      transition: color 0.35s ease;
+    }
+
+    .app-card.is-featured .app-num { color: var(--lantern-dim); }
+
+    .app-card-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: rgba(14, 34, 37, 0.72);
+      color: var(--ink-sub);
+      border: 1px solid var(--line-dark);
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+
+    .app-card.is-featured .app-card-tag {
+      background-color: var(--linen);
+      border-color: var(--line-light);
+      color: var(--ink-dark);
+    }
+
+    .app-preview {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(18, 31, 32, 0.16);
+      background-color: #F4EDE0;
+      color: var(--ink-dark);
+      height: 154px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s ease;
+    }
+
+    .app-card.is-featured .app-preview {
+      border-color: var(--line-light);
+      background-color: #FAF6ED;
+    }
+
+    .preview-bar {
+      height: 22px;
+      padding: 0 10px;
+      background-color: #E7DDC8;
+      border-bottom: 1px solid #D7C9AE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-dots { display: flex; gap: 4px; }
+    .preview-dots span { width: 6px; height: 6px; border-radius: 50%; background-color: #C0B196; }
+
+    .preview-win-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-umber);
+    }
+
+    .preview-win-label img { width: 13px; height: 13px; object-fit: contain; border-radius: 2px; }
+    .preview-body { flex: 1; padding: 9px; overflow: hidden; }
+
+    .mock-editor { display: grid; grid-template-columns: 32% 68%; gap: 8px; height: 100%; }
+    .mock-ed-side { background-color: #E5DAC6; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .mock-ed-side span { height: 5px; border-radius: 3px; background-color: #C1B297; width: 80%; }
+    .mock-ed-side span:first-child { background-color: #15292B; width: 92%; }
+    .mock-ed-main { background-color: #FAF6ED; border: 1px solid #DED1B9; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+    .mock-ed-heading { font-size: 10px; font-weight: 600; color: var(--ink-dark); display: flex; align-items: center; justify-content: space-between; }
+    .mock-ed-heading em { font-style: normal; font-family: var(--mono); font-size: 8px; color: #1E4446; background: #D9E6E4; padding: 1px 6px; border-radius: 99px; }
+    .mock-ed-line { height: 5px; border-radius: 2px; background-color: #D5C8B0; width: 100%; }
+    .mock-ed-line.w75 { width: 75%; }
+    .mock-ed-line.w55 { width: 55%; }
+    .mock-ed-grid { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .mock-ed-pill { font-family: var(--mono); font-size: 8px; background: #EBE0CB; color: var(--ink-umber); padding: 4px 6px; border-radius: 4px; text-align: center; }
+
+    .mock-timeline { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 2px; }
+    .mock-tl-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; color: #6B6559; border-bottom: 1px dashed #D6C8AF; padding-bottom: 5px; }
+    .mock-tl-track { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
+    .mock-tl-row { display: flex; align-items: center; gap: 6px; }
+    .mock-tl-node { font-family: var(--mono); font-size: 8.5px; font-weight: 500; padding: 4px 8px; border-radius: 6px; background-color: #EBE0CB; color: var(--ink-dark); border: 1px solid #D5C6AC; white-space: nowrap; }
+    .mock-tl-node.dark { background-color: var(--river-mid); color: var(--cream); border-color: var(--river-mid); }
+    .mock-tl-line { flex: 1; height: 1.5px; background-color: #C2B398; position: relative; }
+    .mock-tl-line::after { content: ""; position: absolute; right: 0; top: -2.5px; width: 6px; height: 6px; border-radius: 50%; background-color: var(--lantern-dim); }
+
+    .mock-dropzone { height: 100%; border: 1px dashed #B9AA8E; border-radius: 8px; background-color: #F9F4EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 8px; }
+    .mock-drop-icon { width: 28px; height: 28px; border-radius: 8px; background-color: #E6DAC4; color: var(--ink-dark); display: flex; align-items: center; justify-content: center; }
+    .mock-drop-text { font-family: var(--mono); font-size: 9.5px; font-weight: 500; color: var(--ink-dark); }
+    .mock-drop-sub { font-size: 8.5px; color: #6B6559; }
+
+    .app-id-row { display: flex; align-items: center; gap: 12px; }
+
+    .app-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background-color: #0D1C1F;
+      border: 1px solid rgba(212, 174, 122, 0.30);
+      padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      padding: 6px;
     }
-    .app-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .app-head-meta { min-width: 0; flex: 1; }
-    .app-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 2px 8px;
-      color: #60A5FA;
-      background: #142033;
-      letter-spacing: 0.04em;
-    }
-    .badge.ok { color: var(--ok); background: #112A22; }
-    .badge.warn { color: var(--warn); background: #2A2112; }
+
+    .app-emblem img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .app-title {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.15;
     }
-    .app-subtitle {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
+
+    .app-whisper {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--lantern);
       margin-top: 2px;
+      transition: color 0.35s ease;
     }
+
+    .app-card.is-featured .app-whisper { color: var(--lantern-dim); }
 
     .app-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-sub);
+      font-weight: 400;
+      transition: color 0.35s ease;
     }
 
-    .app-specs {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
+    .app-card.is-featured .app-desc { color: var(--ink-umber); }
+
+    /* Micro Specs Strip inside each card (explains status/license clearly) */
+    .app-meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: 6px 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: border-color 0.35s ease, color 0.35s ease;
     }
-    .app-specs span strong { color: var(--text); font-weight: 600; }
+
+    .app-card.is-featured .app-meta-strip {
+      border-top-color: var(--line-light);
+      color: var(--ink-umber);
+    }
 
     .app-actions {
       margin-top: auto;
       padding-top: 4px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--elevated);
-      color: var(--text);
-      transition: background 0.15s, border-color 0.15s;
-      cursor: pointer;
-    }
-    .btn:hover { background: #272D38; border-color: var(--border-hover); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    /* Principles & Privacy Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 20px;
-    }
-    .card-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #60A5FA;
-      background: #142033;
-      padding: 2px 8px;
-      margin-bottom: 10px;
-    }
-    .card-tag.ok { color: var(--ok); background: #112A22; }
-    .card-tag.warn { color: var(--warn); background: #2A2112; }
-    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-    .card p { font-size: 13.5px; color: var(--muted); }
-
-    /* Privacy Notice Bar */
-    .notice-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--warn);
-      padding: 16px 20px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .notice-box strong { color: var(--text); }
-
-    /* Footer */
-    footer {
-      padding: 28px 0 36px;
-      font-size: 13px;
-      color: var(--dim);
-    }
-    .foot-inner {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
+      gap: 10px;
     }
-    .foot-links {
+
+    .app-card .app-cta-btn {
+      background-color: transparent;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-cream);
+      padding: 10px 20px;
+    }
+
+    .app-card.is-featured .app-cta-btn {
+      background-color: var(--river-mid);
+      border-color: var(--river-mid);
+      color: var(--cream);
+    }
+
+    .app-card.is-featured .app-cta-btn:hover {
+      background-color: var(--river-mist);
+      border-color: var(--river-mist);
+    }
+
+    .app-repo-link {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: color 0.25s ease;
+    }
+
+    .app-repo-link:hover { color: var(--lantern); }
+    .app-card.is-featured .app-repo-link { color: var(--ink-umber); }
+    .app-card.is-featured .app-repo-link:hover { color: var(--ink-dark); }
+
+    /* ============================================================
+       CHAPTER III: ARCHITECTURE, STACK & GUARANTEES (100vh)
+       ============================================================ */
+    .stack-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 56px 64px;
+      background:
+        radial-gradient(ellipse 58% 50% at 18% 24%, rgba(30, 78, 82, 0.32) 0%, transparent 70%),
+        radial-gradient(ellipse 46% 42% at 86% 78%, rgba(212, 174, 122, 0.08) 0%, transparent 68%),
+        linear-gradient(168deg, #091618 0%, #0E2124 55%, #081315 100%);
+      border-top: 1px solid rgba(212, 174, 122, 0.16);
+      overflow: hidden;
+    }
+
+    .stack-inner {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 1248px;
+      margin: 0 auto;
+    }
+
+    .stack-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .standard-card {
+      padding: 26px 24px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(20, 42, 46, 0.72) 0%, rgba(10, 22, 25, 0.88) 100%);
+      border: 1px solid var(--line-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.4s var(--ease), border-color 0.35s ease;
+    }
+
+    .standard-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 174, 122, 0.46);
+    }
+
+    .standard-num {
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1;
+      color: var(--lantern);
+    }
+
+    .standard-card h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink-warm);
+      line-height: 1.25;
+    }
+
+    .standard-card p {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-sub);
+      font-weight: 300;
+    }
+
+    /* Stack & MIT Clarity Bar */
+    .stack-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      padding: 26px 28px;
+      border-radius: 14px;
+      background-color: rgba(11, 27, 30, 0.72);
+      border: 1px solid var(--line-dark);
+      align-items: center;
+    }
+
+    .stack-tags-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lantern);
+      margin-bottom: 12px;
+    }
+
+    .stack-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
+      gap: 8px;
     }
-    .foot-links a:hover { color: var(--text); }
 
-    /* Responsive */
-    @media (max-width: 720px) {
-      .brand-sub { display: none; }
-      .nav-links { gap: 14px; font-size: 12.5px; }
-      .hero { padding: 48px 0 40px; }
-      .apps-grid { grid-template-columns: 1fr; }
+    .stack-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: rgba(25, 58, 63, 0.55);
+      border: 1px solid var(--line-dark);
+      color: var(--ink-cream);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .stack-chip:hover {
+      border-color: var(--lantern);
+      background-color: rgba(212, 174, 122, 0.14);
+    }
+
+    .mit-clarity {
+      border-left: 1px solid var(--line-dark);
+      padding-left: 24px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .mit-clarity strong {
+      color: var(--ink-cream);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       CHAPTER IV: PHILOSOPHY (62% Cream) + CONTACT (38% Rainy Night)
+       ============================================================ */
+    .finale-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 62% 38%;
+      border-top: 1px solid rgba(212, 174, 122, 0.20);
+      overflow: hidden;
+    }
+
+    .philosophy-panel {
+      position: relative;
+      z-index: 8;
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 15%, rgba(255, 251, 243, 0.65) 0%, transparent 65%),
+        linear-gradient(155deg, #F3EBDC 0%, #E4D6BE 100%);
+      color: var(--ink-dark);
+      padding: 96px clamp(36px, 4.8vw, 72px) 48px;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .engawa-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 360px;
+      max-height: 740px;
+      background-color: var(--linen);
+      border: 1px solid var(--line-light);
+      box-shadow: 0 26px 52px rgba(14, 28, 30, 0.18);
+    }
+
+    .engawa-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(0.92) brightness(0.92);
+      transition: transform 1.4s var(--ease), filter 0.8s ease;
+    }
+
+    .engawa-frame:hover img {
+      transform: scale(1.045);
+      filter: contrast(1.04) saturate(0.98) brightness(0.96);
+    }
+
+    .engawa-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 40px 20px 18px;
+      background: linear-gradient(to top, rgba(7, 18, 20, 0.86) 0%, transparent 100%);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(239, 230, 213, 0.94);
+    }
+
+    .how-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .how-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--lantern-dim);
+      margin-bottom: 6px;
+    }
+
+    .how-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .how-story {
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ink-umber);
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    .how-list {
+      list-style: none;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .how-row {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line-light);
+      transition: padding-left 0.35s var(--ease), border-color 0.35s ease;
+    }
+
+    .how-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: left;
+      width: 10px;
+      height: 1.5px;
+      background-color: var(--lantern-dim);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .how-row:hover {
+      padding-left: 18px;
+      border-bottom-color: var(--lantern-dim);
+    }
+
+    .how-row:hover::before { transform: translateY(-50%) scaleX(1); }
+
+    .how-key {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      flex-shrink: 0;
+    }
+
+    .how-key span { font-family: var(--serif); font-size: 14px; color: var(--lantern-dim); }
+    .how-val { font-size: 13.5px; color: var(--ink-umber); text-align: right; }
+
+    .how-note {
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-umber);
+    }
+
+    /* Right 38% Rainy Night Contact Panel */
+    .contact-panel {
+      position: relative;
+      z-index: 8;
+      background:
+        radial-gradient(ellipse 80% 48% at 84% 12%, rgba(212, 174, 122, 0.20) 0%, transparent 62%),
+        radial-gradient(ellipse 85% 60% at 18% 88%, rgba(30, 78, 82, 0.34) 0%, transparent 70%),
+        linear-gradient(175deg, #0D1F22 0%, #071214 100%);
+      color: var(--ink-cream);
+      padding: 96px clamp(32px, 4.5vw, 62px) 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--lantern);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-warm);
+      margin-bottom: 10px;
+      line-height: 1.26;
+    }
+
+    .contact-lead {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(154, 190, 186, 0.26);
+      padding: 6px 0 9px;
+      font-size: 14px;
+      color: var(--ink-warm);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .field textarea { min-height: 68px; resize: vertical; line-height: 1.6; }
+    .field input::placeholder, .field textarea::placeholder { color: #526B6D; }
+    .field input:focus, .field textarea:focus { border-bottom-color: var(--lantern); }
+
+    .contact-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-email-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--line-dark);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      cursor: pointer;
+      transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .copy-email-btn:hover {
+      border-color: var(--lantern);
+      color: var(--ink-warm);
+      background-color: rgba(212, 174, 122, 0.08);
+    }
+
+    .form-feedback {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--lantern);
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    .direct-links {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .direct-links a:hover { color: var(--lantern); }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lantern); outline-offset: 3px; }
+    .app-card.is-featured a:focus-visible { outline-color: var(--ink-dark); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1180px) {
+      .chapter-rail { display: none; }
+      .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1024px) {
+      .navbar { padding: 18px 32px; }
+      .hero-body { padding: 20px 32px 64px; grid-template-columns: 1fr; align-items: start; }
+      .harbor-note { justify-self: start; }
+      .catalog-section, .stack-section { padding: 84px 32px 56px; }
+      .sec-aside { text-align: left; }
+      .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack-bar { grid-template-columns: 1fr; }
+      .mit-clarity { border-left: none; border-top: 1px solid var(--line-dark); padding-left: 0; padding-top: 18px; }
+      .finale-section { grid-template-columns: 1fr; min-height: auto; }
+      .philosophy-panel, .contact-panel { padding: 56px 32px; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-section, .catalog-section, .stack-section { min-height: auto; }
+      .scroll-cue { display: none; }
+      .apps-grid, .standards-grid { grid-template-columns: 1fr; }
+      .philosophy-panel { grid-template-columns: 1fr; gap: 28px; }
+      .engawa-frame { height: 280px; min-height: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .navbar { padding: 16px 20px; flex-wrap: wrap; }
+      .nav-links { gap: 10px; font-size: 9.5px; }
+      .hero-body { padding: 16px 20px 44px; }
+      .catalog-section, .stack-section { padding: 76px 20px 44px; }
+      .philosophy-panel, .contact-panel { padding: 44px 20px; }
+      .how-row { flex-direction: column; gap: 4px; }
+      .how-val { text-align: left; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span>Carlos Cruz Valencia</span>
-        <span class="brand-sub">WINDOWS TOOLS HUB</span>
-      </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#aplicaciones">Aplicaciones</a>
-        <a href="#filosofia">Filosofía</a>
-        <a href="#privacidad">Privacidad</a>
-        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GitHub</a>
+  <!-- Soft Lantern Cursor Glow -->
+  <div class="lantern-cursor" id="lantern-cursor" aria-hidden="true"></div>
+
+  <!-- Floating Navigation (Always reachable, updates active section on scroll) -->
+  <div class="navbar-wrap" id="navbar-wrap">
+    <header class="navbar">
+      <a class="nav-author" href="#top">Carlos Cruz Valencia</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#apps" data-nav="apps">APPS</a>
+        <span class="nav-dot" aria-hidden="true">•</span>
+        <a href="#stack" data-nav="stack">STACK</a>
+        <span class="nav-dot" aria-hidden="true">•</span>
+        <a href="#about" data-nav="about">ABOUT</a>
+        <span class="nav-dot" aria-hidden="true">•</span>
+        <a href="#contact" data-nav="contact">CONTACT</a>
+        <span class="nav-dot" aria-hidden="true">•</span>
+        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">GITHUB ↗</a>
       </nav>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-kicker">Catálogo oficial · Ingeniería de sistemas Windows</div>
-        <h1>Utilidades nativas y open-source para Windows</h1>
-        <p class="hero-desc">
-          Herramientas técnicas diseñadas para auditoría en tiempo real, gobierno del sistema y control de flotas en red local.
-          Ejecución estrictamente local, sin servicios en la nube, sin telemetría y con código fuente auditable bajo licencia MIT.
+  <!-- Quiet Vertical Chapter Thread (4 Chapters with hover tooltips) -->
+  <aside class="chapter-rail" aria-label="Chapters">
+    <a class="chapter-dot is-active" href="#top" data-chapter="top" aria-label="Chapter I: Still Waters">
+      <span class="chapter-tip">I · Still Waters</span><i></i>
+    </a>
+    <a class="chapter-dot" href="#apps" data-chapter="apps" aria-label="Chapter II: Selected Apps">
+      <span class="chapter-tip">II · Selected Apps</span><i></i>
+    </a>
+    <a class="chapter-dot" href="#stack" data-chapter="stack" aria-label="Chapter III: Stack & Standards">
+      <span class="chapter-tip">III · Stack &amp; Standards</span><i></i>
+    </a>
+    <a class="chapter-dot" href="#about" data-chapter="about" aria-label="Chapter IV: Craft & Note">
+      <span class="chapter-tip">IV · Craft &amp; Note</span><i></i>
+    </a>
+  </aside>
+
+  <!-- ==========================================================
+       CHAPTER I: FULL-BLEED RAINY RIVER TWILIGHT HERO (100vh)
+       ========================================================== -->
+  <section class="hero-section" id="top" aria-label="Hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/rainy-river-hero.jpg" alt="" />
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="mist-band" aria-hidden="true"></div>
+
+    <div class="hero-body">
+      <div class="hero-story">
+        <div class="chapter-label hero-enter hero-enter-1">Chapter I — Still Waters</div>
+        <h1 class="hero-title hero-enter hero-enter-2">
+          SOFTWARE FOR
+          <em>cold rain &amp; quiet minds.</em>
+        </h1>
+        <p class="hero-desc hero-enter hero-enter-3">
+          Most software shouts for your attention. This is an independent harbor of local-first utilities—system auditing, network power control, and upcoming media &amp; security tools—built to stay beside you in silence, without clouds, accounts, or distant eyes watching.
         </p>
-        <div class="pills">
-          <span class="pill"><strong>Windows 10 / 11</strong></span>
-          <span class="pill ok"><strong>100 % Local</strong></span>
-          <span class="pill ok"><strong>0 % Telemetría / Sin datos para IA</strong></span>
-          <span class="pill"><strong>MIT Open Source</strong></span>
+        <div class="hero-actions hero-enter hero-enter-4">
+          <a class="btn-pill btn-cream" href="#apps">EXPLORE THE HARBOR →</a>
+          <a class="btn-pill btn-glass" href="#stack">OUR STANDARDS</a>
         </div>
       </div>
-    </section>
 
-    <section id="aplicaciones">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <h2>Catálogo de aplicaciones</h2>
-            <p>Proyectos activos con documentación técnica, repositorio público y ejecución sin dependencias externas.</p>
-          </div>
-          <div class="sec-count" id="apps-count"></div>
+      <aside class="harbor-note hero-enter hero-enter-5" aria-label="Field note">
+        <div class="harbor-note-top">
+          <span>FIELD NOTE</span>
+          <span id="harbor-clock">--:--</span>
         </div>
+        <p class="harbor-note-quote">
+          «Like a river at dusk, good software should carry real weight without making a sound.»
+        </p>
+        <div class="harbor-note-meta">
+          <span>100% LOCAL-FIRST</span>
+          <span>MIT OPEN SOURCE</span>
+        </div>
+      </aside>
+    </div>
 
-        <div class="apps-grid" id="apps-grid"></div>
+    <a class="scroll-cue" href="#apps" aria-label="Scroll to Selected Apps">
+      <span>SCROLL</span>
+      <span class="scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
 
-        <noscript>
-          <div class="notice-box">
-            <strong>JavaScript desactivado:</strong> puedes acceder directamente a los proyectos en
-            <a href="https://carloscruzvalencia.github.io/Nesasio-WindowsAnalyzer/">Nesasio — Windows Analyzer</a> y
-            <a href="https://carloscruzvalencia.github.io/KestrelWOL/">KestrelWOL</a>, o consultar todos los repositorios en
-            <a href="https://github.com/Carloscruzvalencia">github.com/Carloscruzvalencia</a>.
+  <!-- ==========================================================
+       CHAPTER II: SELECTED APPS EXHIBITION (100vh)
+       ========================================================== -->
+  <section class="catalog-section" id="apps" aria-label="Selected Applications">
+    <div class="catalog-inner">
+      <div class="catalog-head reveal">
+        <div>
+          <span class="ornament-kicker">Chapter II — Instruments &amp; Vessels</span>
+          <div class="ornament-row">
+            <span class="ornament-line" aria-hidden="true"></span>
+            <h2 class="sec-title">SELECTED APPS</h2>
           </div>
-        </noscript>
+        </div>
+        <p class="sec-aside">
+          Small, deliberate instruments built to endure—hover any vessel to focus, inspect its purpose, and open its official page.
+        </p>
       </div>
-    </section>
 
-    <section id="filosofia">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <h2>Principios de ingeniería</h2>
-            <p>Estándares comunes aplicados a todas las utilidades de este catálogo.</p>
+      <div class="apps-grid" id="apps-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       CHAPTER III: ARCHITECTURE, STACK & GUARANTEES (100vh)
+       ============================================================ -->
+  <section class="stack-section" id="stack" aria-label="Engineering Standards and Stack">
+    <div class="stack-inner">
+      <div class="stack-head reveal">
+        <div>
+          <span class="ornament-kicker">Chapter III — Beneath the Surface</span>
+          <div class="ornament-row">
+            <span class="ornament-line" aria-hidden="true"></span>
+            <h2 class="sec-title">STACK &amp; GUARANTEES</h2>
           </div>
         </div>
-
-        <div class="grid">
-          <article class="card">
-            <span class="card-tag">AUDITORÍA</span>
-            <h3>Código 100 % auditable</h3>
-            <p>Todo el código fuente es público y verificable línea por línea. Sin binarios ofuscados, sin lógica oculta y con trazabilidad clara de cada operación del sistema.</p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag">ARQUITECTURA</span>
-            <h3>Cero dependencias opacas</h3>
-            <p>Diseñadas para funcionar en equipos independientes y redes aisladas (air-gapped), sin requerir cuentas, licencias en línea ni servidores intermedios.</p>
-          </article>
-
-          <article class="card" id="privacidad">
-            <span class="card-tag ok">PRIVACIDAD</span>
-            <h3>Sin telemetría ni datos para entrenar IA</h3>
-            <p>Ninguna aplicación ni esta página recolectan información de usuarios, métricas de uso, analíticas ni rastreadores. Nunca se extraen ni se utilizan datos del usuario para entrenar modelos de IA.</p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag warn">LICENCIA MIT</span>
-            <h3>Software libre y control total</h3>
-            <p>Distribuido bajo licencia MIT para uso personal o profesional. El administrador mantiene en todo momento control directo y reversible sobre su sistema.</p>
-          </article>
-        </div>
-
-        <div class="notice-box">
-          <strong>Relevo de responsabilidad (MIT):</strong> todas las herramientas de este catálogo se proporcionan «tal cual» (<em>AS IS</em>), sin garantías expresas ni implícitas. Al operar sobre servicios, políticas, firewall, energía o redes locales, el usuario es responsable de revisar y validar cada acción en su entorno.
-        </div>
+        <p class="sec-aside">
+          Every utility published here follows the same non-negotiable engineering standards before a single release goes live.
+        </p>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="container foot-inner">
-      <div>Carlos Cruz Valencia · Windows Open-Source Hub · Licencia MIT</div>
-      <div class="foot-links">
-        <a href="mailto:a2carcruzinfo@gmail.com">a2carcruzinfo@gmail.com</a>
-        <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">github.com/Carloscruzvalencia</a>
+      <div class="standards-grid">
+        <article class="standard-card reveal">
+          <span class="standard-num">01</span>
+          <h3>Strictly Local Execution</h3>
+          <p>Every tool runs natively on your own hardware and works inside air-gapped local networks. No accounts, no subscriptions, and no remote servers required to operate.</p>
+        </article>
+
+        <article class="standard-card reveal delay-1">
+          <span class="standard-num">02</span>
+          <h3>Zero Telemetry &amp; No AI Harvesting</h3>
+          <p>Neither the applications nor this site collect analytics, usage metrics, or trackers. Your files, logs, and activity are never extracted or used to train AI models.</p>
+        </article>
+
+        <article class="standard-card reveal delay-2">
+          <span class="standard-num">03</span>
+          <h3>Line-by-Line Auditability</h3>
+          <p>Source code is open and verifiable on GitHub with no obfuscated binaries or hidden background tasks—so you always know exactly what touches your system.</p>
+        </article>
+
+        <article class="standard-card reveal delay-3">
+          <span class="standard-num">04</span>
+          <h3>Built for Longevity</h3>
+          <p>Designed to stay fast, lightweight, and reversible. Whether auditing services, staging fleet wake-ups, or processing media, control remains entirely in your hands.</p>
+        </article>
+      </div>
+
+      <div class="stack-bar reveal delay-1">
+        <div>
+          <div class="stack-tags-label">Core Technologies &amp; Craft</div>
+          <div class="stack-tags">
+            <span class="stack-chip">TypeScript</span>
+            <span class="stack-chip">Python</span>
+            <span class="stack-chip">Rust</span>
+            <span class="stack-chip">Native System APIs</span>
+            <span class="stack-chip">Headless CLI</span>
+            <span class="stack-chip">SHA-256 Audit</span>
+            <span class="stack-chip">Air-Gapped Ready</span>
+            <span class="stack-chip">MIT License</span>
+          </div>
+        </div>
+        <p class="mit-clarity">
+          <strong>Open-Source Notice (MIT):</strong> All tools are provided <em>as is</em> without warranty. Because system, network, and power utilities act directly on your environment, always review actions before applying them in production.
+        </p>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- ==========================================================
+       CHAPTER IV: PHILOSOPHY (62% Cream) + CONTACT (38% Rainy Night)
+       ========================================================== -->
+  <section class="finale-section" id="about" aria-label="Philosophy and Contact">
+    <div class="philosophy-panel">
+      <div class="engawa-frame reveal">
+        <img src="assets/engawa-garden.jpg" alt="Wooden veranda opening onto a quiet rain-washed green garden" loading="lazy" />
+        <div class="engawa-caption">
+          «A room stays calm when nothing inside it asks for your attention.»
+        </div>
+      </div>
+
+      <div class="how-panel reveal delay-1">
+        <span class="how-kicker">Chapter IV — How Things Endure</span>
+        <h2 class="how-title">HOW I BUILD</h2>
+        <p class="how-story">
+          Shaped on cold, rainy afternoons by Carlos Cruz Valencia for people who still believe a computer should belong wholly to the person sitting in front of it.
+        </p>
+        <ul class="how-list">
+          <li class="how-row">
+            <span class="how-key"><span>01</span> ARCHITECTURE</span>
+            <span class="how-val">Local-First, Offline</span>
+          </li>
+          <li class="how-row">
+            <span class="how-key"><span>02</span> PRIVACY</span>
+            <span class="how-val">Zero Telemetry &amp; Data Sovereignty</span>
+          </li>
+          <li class="how-row">
+            <span class="how-key"><span>03</span> CORE STACK</span>
+            <span class="how-val">TypeScript, Python, Rust</span>
+          </li>
+          <li class="how-row">
+            <span class="how-key"><span>04</span> INTERFACE</span>
+            <span class="how-val">Keyboard-Driven, Minimal</span>
+          </li>
+        </ul>
+        <p class="how-note">
+          Independent software across system diagnostics, networking, audio, image processing, and security—released openly under the MIT license.
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-panel" id="contact">
+      <div class="reveal delay-1">
+        <span class="contact-kicker">A Quiet Note</span>
+        <h2 class="contact-title">LEAVE A NOTE BY THE HARBOR</h2>
+        <p class="contact-lead">
+          Whether it is a tool idea, a bug report, or a shared craft—send a draft via your mail app or copy the address directly.
+        </p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name">NAME</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="contact-email">EMAIL</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required />
+          </div>
+
+          <div class="field">
+            <label for="contact-message">MESSAGE</label>
+            <textarea id="contact-message" name="message" placeholder="Write your note here..." required></textarea>
+          </div>
+
+          <div class="contact-actions">
+            <button type="submit" class="btn-pill btn-cream">SEND NOTE →</button>
+            <button type="button" class="copy-email-btn" id="copy-email-btn">COPY EMAIL</button>
+          </div>
+          <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
+        </form>
+
+        <div class="direct-links">
+          <a href="mailto:a2carcruzinfo@gmail.com">a2carcruzinfo@gmail.com</a>
+          <span>•</span>
+          <a href="https://github.com/Carloscruzvalencia" target="_blank" rel="noopener">github.com/Carloscruzvalencia ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
     /**
-     * Catálogo de aplicaciones.
-     * Para añadir una nueva app, copia un objeto en este array y guarda su logo en assets/.
+     * Application Catalog.
      */
     const APPS = [
       {
+        num: "01",
         id: "nesasio",
-        name: "Nesasio",
-        subtitle: "Windows Analyzer",
-        category: "AUDITORÍA Y SISTEMA",
-        status: "v1.0.0",
-        statusVariant: "ok",
+        name: "NESASIO",
+        whisper: "Watches over the system in silence.",
+        tag: "SYSTEM · LOCAL-FIRST",
+        featured: false,
         logo: "assets/nesasio-logo.png",
+        mockup: "editor",
         description:
-          "Suite nativa de auditoría en tiempo real para Windows 10/11 (181 servicios, tareas y políticas), doble Modo Guardián, ProBalance, Game Booster (Steam), App Sleep, Firewall 1 clic, SMART, Drivers y limpieza profunda.",
-        specs: [
-          { label: "SO", value: "Windows 10 / 11" },
-          { label: "Ejecución", value: "100 % Local" },
-          { label: "Licencia", value: "MIT" }
-        ],
+          "Native real-time system & security analyzer: 181 auditable services, Guardian Mode, Firewall 1-click, SMART & Drivers.",
+        meta: ["v1.0.0", "100% Local", "MIT"],
+        ctaLabel: "EXPLORE APP ↗",
         webUrl: "https://carloscruzvalencia.github.io/Nesasio-WindowsAnalyzer/",
-        repoUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer",
-        releaseUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer/releases/latest"
+        repoUrl: "https://github.com/Carloscruzvalencia/Nesasio-WindowsAnalyzer"
       },
       {
+        num: "02",
         id: "kestrelwol",
-        name: "KestrelWOL",
-        subtitle: "Industrial Remote Power & Fleet Management",
-        category: "RED Y FLOTAS WOL",
-        status: "OFFLINE-FIRST",
-        statusVariant: "ok",
+        name: "KESTRELWOL",
+        whisper: "Wakes distant machines without a surge.",
+        tag: "FEATURED · NETWORK",
+        featured: true,
         logo: "assets/kestrelwol-logo.png",
+        mockup: "timeline",
         description:
-          "Plataforma industrial offline-first para encendido remoto Wake-on-LAN con protección eléctrica escalonada (anti-inrush), auditoría forense SHA-256, RDP/SSH en 1 clic, apagado remoto y CLI headless.",
-        specs: [
-          { label: "SO", value: "Windows 10 / 11" },
-          { label: "Modo", value: "Air-Gapped / CLI" },
-          { label: "Licencia", value: "MIT" }
-        ],
+          "Offline-first industrial Wake-on-LAN & fleet control with staggered anti-inrush protection, SHA-256 audit & CLI.",
+        meta: ["Air-Gapped", "CLI + GUI", "MIT"],
+        ctaLabel: "EXPLORE APP ↗",
         webUrl: "https://carloscruzvalencia.github.io/KestrelWOL/",
-        repoUrl: "https://github.com/Carloscruzvalencia/KestrelWOL",
-        releaseUrl: ""
+        repoUrl: "https://github.com/Carloscruzvalencia/KestrelWOL"
+      },
+      {
+        num: "03",
+        id: "open-lab",
+        name: "OPEN LAB",
+        whisper: "Shaped for sound, image, and solitude.",
+        tag: "UTILITY · MEDIA & LAB",
+        featured: false,
+        logo: "",
+        mockup: "dropzone",
+        description:
+          "Fast, zero-telemetry local utilities in progress for audio, image processing, and security—crafted in the open.",
+        meta: ["In Progress", "Audio · Image", "MIT"],
+        ctaLabel: "VIEW GITHUB ↗",
+        webUrl: "https://github.com/Carloscruzvalencia",
+        repoUrl: "https://github.com/Carloscruzvalencia"
       }
     ];
 
-    (function renderCatalog() {
-      const grid = document.getElementById("apps-grid");
-      const count = document.getElementById("apps-count");
-      if (!grid) return;
+    function buildPreviewHtml(app) {
+      const logoImg = app.logo ? `<img src="${app.logo}" alt="" />` : "";
 
-      if (count) {
-        count.textContent = APPS.length + (APPS.length === 1 ? " aplicación activa" : " aplicaciones activas");
+      if (app.mockup === "editor") {
+        return `
+          <div class="app-preview" aria-hidden="true">
+            <div class="preview-bar">
+              <div class="preview-dots"><span></span><span></span><span></span></div>
+              <div class="preview-win-label">${logoImg}<span>Nesasio</span></div>
+            </div>
+            <div class="preview-body">
+              <div class="mock-editor">
+                <div class="mock-ed-side"><span></span><span></span><span></span><span></span></div>
+                <div class="mock-ed-main">
+                  <div class="mock-ed-heading"><span>System Audit</span><em>181 OK</em></div>
+                  <div class="mock-ed-line"></div>
+                  <div class="mock-ed-line w75"></div>
+                  <div class="mock-ed-line w55"></div>
+                  <div class="mock-ed-grid">
+                    <div class="mock-ed-pill">GUARDIAN</div>
+                    <div class="mock-ed-pill">FIREWALL</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
-      const fragment = document.createDocumentFragment();
+      if (app.mockup === "timeline") {
+        return `
+          <div class="app-preview" aria-hidden="true">
+            <div class="preview-bar">
+              <div class="preview-dots"><span></span><span></span><span></span></div>
+              <div class="preview-win-label">${logoImg}<span>KestrelWOL</span></div>
+            </div>
+            <div class="preview-body">
+              <div class="mock-timeline">
+                <div class="mock-tl-head"><span>POWER SEQUENCE</span><span>ANTI-INRUSH · SHA-256</span></div>
+                <div class="mock-tl-track">
+                  <div class="mock-tl-row">
+                    <span class="mock-tl-node dark">NODE 01</span>
+                    <span class="mock-tl-line"></span>
+                    <span class="mock-tl-node">+2.5s · NODE 02</span>
+                  </div>
+                  <div class="mock-tl-row">
+                    <span class="mock-tl-node">WOL PACKET</span>
+                    <span class="mock-tl-line"></span>
+                    <span class="mock-tl-node dark">VERIFIED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
 
-      APPS.forEach((app) => {
+      return `
+        <div class="app-preview" aria-hidden="true">
+          <div class="preview-bar">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <div class="preview-win-label"><span>Local Utility</span></div>
+          </div>
+          <div class="preview-body">
+            <div class="mock-dropzone">
+              <div class="mock-drop-icon">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 2.5V10.5M8 2.5L5 5.5M8 2.5L11 5.5M3 12.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="mock-drop-text">Drag &amp; drop to process asset</div>
+              <div class="mock-drop-sub">Audio · Image · Security · 100% Local</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    (function initCatalog() {
+      const grid = document.getElementById("apps-grid");
+      if (!grid) return;
+
+      const defaultFeaturedIdx = APPS.findIndex((a) => a.featured);
+      const cards = [];
+
+      APPS.forEach((app, idx) => {
         const card = document.createElement("article");
-        card.className = "app-card";
-        card.id = "app-" + app.id;
+        const delayClass = idx === 1 ? " delay-1" : idx === 2 ? " delay-2" : "";
+        card.className = "app-card reveal" + delayClass + (app.featured ? " is-featured" : "");
 
-        const specsHtml = app.specs
-          .map((s) => `<span><strong>${s.label}:</strong> ${s.value}</span>`)
-          .join("");
-
-        const downloadBtn = app.releaseUrl
-          ? `<a class="btn" href="${app.releaseUrl}" target="_blank" rel="noopener">Descargar</a>`
+        const repoMarkup = app.repoUrl && app.repoUrl !== app.webUrl
+          ? `<a class="app-repo-link" href="${app.repoUrl}" target="_blank" rel="noopener">SOURCE ↗</a>`
           : "";
 
+        const emblemHtml = app.logo
+          ? `<div class="app-emblem"><img src="${app.logo}" alt="Logo ${app.name}" /></div>`
+          : `<div class="app-emblem" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6" stroke="#D4AE7A" stroke-width="1.4"/><circle cx="10" cy="10" r="2" fill="#EFE6D5"/></svg></div>`;
+
+        const metaHtml = (app.meta || []).map((m) => `<span>${m}</span>`).join("<span>·</span>");
+
         card.innerHTML = `
-          <div class="app-top">
-            <div class="app-logo-wrap">
-              <img src="${app.logo}" alt="Logo de ${app.name}" loading="lazy" />
-            </div>
-            <div class="app-head-meta">
-              <div class="app-badges">
-                <span class="badge">${app.category}</span>
-                <span class="badge ${app.statusVariant || ""}">${app.status}</span>
-              </div>
+          <div class="app-card-top">
+            <span class="app-num">${app.num}</span>
+            <span class="app-card-tag">${app.tag}</span>
+          </div>
+          ${buildPreviewHtml(app)}
+          <div class="app-id-row">
+            ${emblemHtml}
+            <div>
               <h3 class="app-title">${app.name}</h3>
-              <div class="app-subtitle">${app.subtitle}</div>
+              <div class="app-whisper">${app.whisper}</div>
             </div>
           </div>
           <p class="app-desc">${app.description}</p>
-          <div class="app-specs">${specsHtml}</div>
+          <div class="app-meta-strip">${metaHtml}</div>
           <div class="app-actions">
-            <a class="btn btn-primary" href="${app.webUrl}" target="_blank" rel="noopener">Abrir página</a>
-            ${downloadBtn}
-            <a class="btn" href="${app.repoUrl}" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn-pill app-cta-btn" href="${app.webUrl}" target="_blank" rel="noopener">${app.ctaLabel}</a>
+            ${repoMarkup}
           </div>
         `;
 
-        fragment.appendChild(card);
+        card.addEventListener("mouseenter", () => setFocusedCard(idx));
+        card.addEventListener("focusin", () => setFocusedCard(idx));
+
+        grid.appendChild(card);
+        cards.push(card);
       });
 
-      grid.appendChild(fragment);
+      function setFocusedCard(activeIdx) {
+        cards.forEach((c, i) => c.classList.toggle("is-featured", i === activeIdx));
+      }
+
+      grid.addEventListener("mouseleave", () => {
+        setFocusedCard(defaultFeaturedIdx >= 0 ? defaultFeaturedIdx : 0);
+      });
+    })();
+
+    /* Live Local Clock */
+    (function initClock() {
+      const el = document.getElementById("harbor-clock");
+      if (!el) return;
+      function update() {
+        el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+      update();
+      setInterval(update, 15000);
+    })();
+
+    /* Navbar Scroll Polish + Subtle Hero Parallax */
+    (function initScrollAtmosphere() {
+      const navWrap = document.getElementById("navbar-wrap");
+      const heroImg = document.querySelector(".hero-bg img");
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (navWrap) navWrap.classList.toggle("is-scrolled", y > 40);
+        if (heroImg && y < window.innerHeight * 1.2) {
+          heroImg.style.objectPosition = `center ${52 + y * 0.02}%`;
+        }
+      }, { passive: true });
+    })();
+
+    /* Soft Lantern Cursor Glow */
+    (function initLanternGlow() {
+      const glow = document.getElementById("lantern-cursor");
+      if (!glow || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) return;
+
+      let tx = -300, ty = -300, cx = -300, cy = -300, visible = false;
+
+      window.addEventListener("mousemove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!visible) { visible = true; glow.style.opacity = "1"; }
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => { visible = false; glow.style.opacity = "0"; });
+
+      function animate() {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        glow.style.transform = `translate3d(${cx - 260}px, ${cy - 260}px, 0)`;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    /* Scroll Reveal + Synced Navbar & Chapter Rail */
+    (function initNarrative() {
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = entry.target;
+              target.classList.add("is-visible");
+              io.unobserve(target);
+              setTimeout(() => {
+                target.classList.remove("delay-1", "delay-2", "delay-3");
+              }, 1250);
+            }
+          });
+        }, { threshold: 0.14 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => {
+          el.classList.add("is-visible");
+          el.classList.remove("delay-1", "delay-2", "delay-3");
+        });
+      }
+
+      const sections = ["top", "apps", "stack", "about"].map((id) => document.getElementById(id)).filter(Boolean);
+      const dots = Array.from(document.querySelectorAll(".chapter-dot"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]"));
+
+      if ("IntersectionObserver" in window && sections.length) {
+        const secIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.id;
+              dots.forEach((d) => d.classList.toggle("is-active", d.dataset.chapter === activeId));
+              navLinks.forEach((a) => {
+                const match = a.dataset.nav === activeId || (activeId === "about" && a.dataset.nav === "contact");
+                a.classList.toggle("is-active", match);
+              });
+            }
+          });
+        }, { threshold: 0.45 });
+        sections.forEach((s) => secIO.observe(s));
+      }
+    })();
+
+    /* Contact Form + 1-Click Copy Email */
+    (function initContact() {
+      const form = document.getElementById("contact-form");
+      const feedback = document.getElementById("form-feedback");
+      const copyBtn = document.getElementById("copy-email-btn");
+      const EMAIL = "a2carcruzinfo@gmail.com";
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(EMAIL);
+            copyBtn.textContent = "COPIED ✓";
+            if (feedback) feedback.textContent = `Copied ${EMAIL} to your clipboard.`;
+            setTimeout(() => { copyBtn.textContent = "COPY EMAIL"; }, 2400);
+          } catch {
+            if (feedback) feedback.textContent = `Email: ${EMAIL}`;
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const message = form.message.value.trim();
+
+          if (!name || !email || !message) {
+            feedback.textContent = "Please fill in name, email, and message.";
+            return;
+          }
+
+          const subject = encodeURIComponent(`Portfolio Inquiry — ${name}`);
+          const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+          window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+          feedback.textContent = "Opening your mail client with your note.";
+        });
+      }
     })();
   </script>
 
